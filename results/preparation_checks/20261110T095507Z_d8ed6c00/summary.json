@@ -1,0 +1,15 @@
+{
+  "purpose": "development_preparation_only",
+  "tests_run": 14,
+  "failures": 0,
+  "errors": 0,
+  "py_compile": [
+    "src/models/tsfm/chronos2.py",
+    "src/models/tsfm/timesfm.py",
+    "src/models/tsfm/test_tsfm.py",
+    "src/data/test_data_isolation.py",
+    "experiments/trained_models/run_tsfm_development.py"
+  ],
+  "real_test_labels_opened": false,
+  "freeze_executed": false
+}

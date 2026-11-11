@@ -1,0 +1,41 @@
+{
+  "source_file": "data/raw/PRSA_data_2010.1.1-2014.12.31(1).csv",
+  "source_sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+  "partitions": {
+    "train": [
+      2010,
+      2012
+    ],
+    "validation": [
+      2013,
+      2013
+    ],
+    "test": [
+      2014,
+      2014
+    ]
+  },
+  "na_token": "NA",
+  "files": {
+    "train": {
+      "path": "data/splits/train.csv",
+      "rows": 26304,
+      "sha256": "84c2805f6e650d4d6679f63d56d84a901dd9498dacaff8a985ed88f7a6394e8d"
+    },
+    "validation": {
+      "path": "data/splits/validation.csv",
+      "rows": 8760,
+      "sha256": "4cfe4ae6146aa4e7b48cd0f63f2a0c4028df57f82b07faad3d10e9b88f8b04f6"
+    },
+    "test_inputs": {
+      "path": "data/splits/test_inputs.csv",
+      "rows": 8760,
+      "sha256": "9feaeec0c4566371d69600ef6fd39786f2a2622e193db829401eccfb7083ba81"
+    },
+    "test_labels": {
+      "path": "data/sealed/test_labels.csv",
+      "rows": 8760,
+      "sha256": "47751111a48cec13c4271d5a07e0461fd78830d574d38f737fd82424405579e5"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+model,1,6,12,24
+Persistence,0.11,0.23,0.63,2.81
+Seasonal Naive,2.6,2.34,2.06,2.81
+HistGradientBoosting,0.14,-0.71,-0.66,1.71
+LSTM-MSE,0.55,-0.57,-0.65,3.62
+TimesFM 2.5,-0.93,-3.89,-6.75,-6.84
+Chronos-2,0.84,0.09,0.5,0.91

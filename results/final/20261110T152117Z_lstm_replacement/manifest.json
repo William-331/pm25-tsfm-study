@@ -1,0 +1,19 @@
+{
+  "thresholds": {
+    "Q90": 218.0,
+    "Q95": 274.0
+  },
+  "lstm_development_run_id": "20261110T151552Z_41704c13",
+  "lstm_checkpoint": {
+    "path": "results/development/20261110T151552Z_41704c13/checkpoints/lstm_mse.joblib",
+    "sha256": "6a4e07dfffdd9c5b83e79bda73e06d28f98520e76a3819e35a6ec59354b777d7"
+  },
+  "base_final_run": "results\\final\\20261110T135212Z",
+  "replaced_model": "20261110T035554Z_6f5a6d12",
+  "outputs": {
+    "episode_lead_times.csv": "0e578cc9c09b9e81b3537221f4feff119d4abcf3f73ff382df441a0d47c0f8c7",
+    "episode_metrics.csv": "895c0e58fc8f76e39f401c82855f8ac949f22c995bc288fcad93ba76fa25133f",
+    "metrics.csv": "2fc14be53e4e245cb285fbe1b1d744db99c31e2d749e496e1f6809e9b0a25148",
+    "test_predictions.csv": "a94e85ccb5365be60cf276f467c8681bfc1c71088ecf83ef5b29046886cfd6d2"
+  }
+}

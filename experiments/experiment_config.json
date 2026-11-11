@@ -1,0 +1,43 @@
+{
+  "canonical_raw_file": "data/raw/PRSA_data_2010.1.1-2014.12.31(1).csv",
+  "canonical_raw_sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+  "partitions": {
+    "train": [
+      2010,
+      2012
+    ],
+    "validation": [
+      2013,
+      2013
+    ],
+    "test": [
+      2014,
+      2014
+    ]
+  },
+  "context_length_hours": 72,
+  "forecast_horizons_hours": [
+    1,
+    6,
+    12,
+    24
+  ],
+  "target_column": "pm2.5",
+  "thresholds": {
+    "source": "training_partition_only",
+    "quantiles": [
+      0.9,
+      0.95
+    ]
+  },
+  "missing_target_policy": "exclude_from_metrics",
+  "missing_context_policy": "exclude_window",
+  "event_rule": {
+    "exceedance": "strictly_greater_than_threshold",
+    "max_gap_hours": 0,
+    "nan_breaks_event": true,
+    "match_tolerance_hours": 3
+  },
+  "status": "frozen_for_final_evaluation",
+  "final_evaluation_approval": "d01226cfc31820fb6d07b3a31fb2c50e"
+}

@@ -1,0 +1,40 @@
+{
+  "purpose": "development_preparation_only",
+  "isolation_tests": 9,
+  "wrapper_tests": 5,
+  "tests_run": 14,
+  "failures": 0,
+  "errors": 0,
+  "py_compile": [
+    "src/models/tsfm/chronos2.py",
+    "src/models/tsfm/timesfm.py",
+    "src/models/tsfm/test_tsfm.py",
+    "src/data/test_data_isolation.py",
+    "experiments/trained_models/run_tsfm_development.py"
+  ],
+  "cpu_local_synthetic_smoke": {
+    "TimesFMForecaster": "passed in preceding foreground invocation",
+    "Chronos2Forecaster": "passed in preceding foreground invocation",
+    "readonly_numpy_warning_observed": false,
+    "offline": true,
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "runtime": {
+    "python": "3.14.5",
+    "executable": "C:\\Python314\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "torch": "2.14.0",
+      "timesfm": "3.0.2",
+      "chronos-forecasting": "2.3.2",
+      "transformers": "5.22.2",
+      "safetensors": "0.8.0"
+    },
+    "device": "cpu"
+  },
+  "real_test_labels_opened": false,
+  "freeze_executed": false,
+  "final_evaluation_executed": false
+}

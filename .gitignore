@@ -1,0 +1,33 @@
+# Local Python environments
+.venv/
+.venv-gpu/
+venv/
+env/
+
+# Downloaded model checkpoints and Hugging Face caches
+pretrained_downloads_28fa52bdd1fe/
+**/.cache/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter and local tooling
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local logs, temporary files and editor locks
+*.log
+*.tmp
+~$*
+
+# Root-level legacy progress-report temporary files
+/progress_report/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example

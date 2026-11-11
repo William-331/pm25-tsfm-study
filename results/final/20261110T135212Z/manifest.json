@@ -1,0 +1,17 @@
+{
+  "thresholds": {
+    "Q90": 218.0,
+    "Q95": 274.0
+  },
+  "development_run_id": "20261110T033132Z_a489ec4b",
+  "checkpoint": {
+    "path": "results/development/20261110T033132Z_a489ec4b/checkpoints/hist_gradient_boosting.joblib",
+    "sha256": "46b5d48c4cf8da345d17275f3661ac286808b0a8756f5739ef57ea52cfbf372d"
+  },
+  "outputs": {
+    "episode_lead_times.csv": "64092d5b7ba56411c3be5cd2ced295eaab9c056752685c181f24bc85a757c148",
+    "episode_metrics.csv": "2d519bf7747b462ea9fbfc192c023126da0a9cc5c19845961f2641172254fae1",
+    "metrics.csv": "6f82e4b54370deb97208b7837fdd1f21418488978d7b0ab770d952b098b5375e",
+    "test_predictions.csv": "518c969d09c7a1e3d565b61cc40502dbc5b1ff4710fa6fc6c4e1206023e6f28c"
+  }
+}

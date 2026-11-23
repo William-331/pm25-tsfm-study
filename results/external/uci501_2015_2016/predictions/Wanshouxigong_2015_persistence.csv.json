@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Wanshouxigong",
+  "year": 2015,
+  "requests": 20332,
+  "scored_rows": 19991,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8538,
+  "sha256": "7427ec35daa0afea05213b46a53d0dba0ca7499648ec99135a84272f09429ba0",
+  "seconds": 0.452
+}

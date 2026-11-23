@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Shunyi",
+  "year": 2016,
+  "requests": 16669,
+  "scored_rows": 16382,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8463,
+  "sha256": "5d4438ff079d7e9fb0f4ce75667d7dcca970207c3d0c85e17bde832dfdd235c2",
+  "seconds": 0.539
+}

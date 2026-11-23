@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Changping",
+  "year": 2015,
+  "requests": 20972,
+  "scored_rows": 20610,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8428,
+  "sha256": "396583a4ce32158200f92a4e89afe467986f3bb81f680a632feec68f00edf431",
+  "seconds": 0.449
+}

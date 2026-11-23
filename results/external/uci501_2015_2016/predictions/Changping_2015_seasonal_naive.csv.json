@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Changping",
+  "year": 2015,
+  "requests": 20972,
+  "scored_rows": 20610,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8428,
+  "sha256": "68358f44c76a4c460909b4d1a96ebd645c27b344710a2ca46553a243af55e53c",
+  "seconds": 0.507
+}

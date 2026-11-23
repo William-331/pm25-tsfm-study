@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Wanliu",
+  "year": 2016,
+  "requests": 24684,
+  "scored_rows": 24495,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8681,
+  "sha256": "c9c518febab1a7ca3fa53d87207fc5d992e3fffd110db060138ec239062673a8",
+  "seconds": 0.666
+}

@@ -1,0 +1,15 @@
+{
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "torch": "2.15.0+cu132",
+    "scikit-learn": "1.9.1",
+    "timesfm": "3.0.2",
+    "chronos-forecasting": "2.3.2",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0",
+    "safetensors": "0.8.0"
+  }
+}

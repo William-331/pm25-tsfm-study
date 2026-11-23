@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Guanyuan",
+  "year": 2016,
+  "requests": 23876,
+  "scored_rows": 23599,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8644,
+  "sha256": "ba3af77cdd35663423718fe428565481500fc226eea723e9fe1512178ba29a94",
+  "seconds": 0.646
+}

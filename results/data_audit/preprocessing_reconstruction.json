@@ -1,0 +1,598 @@
+{
+  "purpose": "historical_preprocessing_reconstruction_with_optional_model_input_audit",
+  "original_script_recovered": false,
+  "formal_experiments_changed": false,
+  "sources": {
+    "raw": {
+      "path": "C:\\Users\\zjw\\Desktop\\Neural Networks and Deep Learning\\Project\\data\\raw\\PRSA_data_2010.1.1-2014.12.31(1).csv",
+      "sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+      "matches_project_canonical_hash": true
+    },
+    "reference": {
+      "path": "C:\\Users\\zjw\\Desktop\\Neural Networks and Deep Learning\\Project\\data\\processed\\air_clean(1).csv",
+      "sha256": "2467f964578ecbbdc3fe723260c98bded0ed08eaed7c55ce952fea9c3ff9e9b0",
+      "matches_audited_reference_hash": true
+    }
+  },
+  "environment": {
+    "python": "3.14.5",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "comparison": {
+    "actual_shape": [
+      43824,
+      38
+    ],
+    "reference_shape": [
+      43824,
+      38
+    ],
+    "column_order_matches": true,
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 0.0,
+    "columns": {
+      "datetime": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": null,
+        "first_mismatched_rows_zero_based": []
+      },
+      "year": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "month": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "day": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "hour": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "DEWP": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "TEMP": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "PRES": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "cbwd": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": null,
+        "first_mismatched_rows_zero_based": []
+      },
+      "Iws": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "Is": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "Ir": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "DEWP_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "TEMP_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "PRES_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "cbwd_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "Iws_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "Is_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "Ir_isna": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "hour_sin": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 1.1102230246251565e-16,
+        "first_mismatched_rows_zero_based": []
+      },
+      "hour_cos": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "month_sin": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 1.1102230246251565e-16,
+        "first_mismatched_rows_zero_based": []
+      },
+      "month_cos": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "dow": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_lag1": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_lag2": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_lag3": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_lag6": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_lag12": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_lag24": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_lag48": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_roll3": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_roll6": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_roll12": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_roll24": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      },
+      "pm25_trainable": {
+        "mismatched_cells": 0,
+        "missing_mask_mismatches": 0,
+        "max_absolute_error": 0.0,
+        "first_mismatched_rows_zero_based": []
+      }
+    },
+    "cells_compared": 1665312,
+    "total_mismatched_cells": 0,
+    "passed": true
+  },
+  "findings": {
+    "input_rows": 43824,
+    "output_rows": 43824,
+    "source_columns": [
+      "No",
+      "year",
+      "month",
+      "day",
+      "hour",
+      "pm2.5",
+      "DEWP",
+      "TEMP",
+      "PRES",
+      "cbwd",
+      "Iws",
+      "Is",
+      "Ir"
+    ],
+    "output_columns": [
+      "datetime",
+      "year",
+      "month",
+      "day",
+      "hour",
+      "pm25",
+      "DEWP",
+      "TEMP",
+      "PRES",
+      "cbwd",
+      "Iws",
+      "Is",
+      "Ir",
+      "pm25_isna",
+      "DEWP_isna",
+      "TEMP_isna",
+      "PRES_isna",
+      "cbwd_isna",
+      "Iws_isna",
+      "Is_isna",
+      "Ir_isna",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "dow",
+      "pm25_lag1",
+      "pm25_lag2",
+      "pm25_lag3",
+      "pm25_lag6",
+      "pm25_lag12",
+      "pm25_lag24",
+      "pm25_lag48",
+      "pm25_roll3",
+      "pm25_roll6",
+      "pm25_roll12",
+      "pm25_roll24",
+      "pm25_trainable"
+    ],
+    "start": "2010-01-01 00:00:00",
+    "end": "2014-12-31 23:00:00",
+    "timestamps_preserved": true,
+    "pm25_missing_before": 2067,
+    "pm25_missing_after": 2067,
+    "pm25_observed_values_changed": 0,
+    "wind_labels_changed": 9387,
+    "trainable_rows": 41757,
+    "trainable_rows_with_missing_lag_or_rolling_features": 2922,
+    "target_and_all_lag_rolling_features_present": 38835,
+    "lag_hours": [
+      1,
+      2,
+      3,
+      6,
+      12,
+      24,
+      48
+    ],
+    "rolling_hours": [
+      3,
+      6,
+      12,
+      24
+    ],
+    "rolling_shift": 1,
+    "rolling_min_periods": 1,
+    "month_angle": "2*pi*month/12 (month is 1..12, not zero-based)",
+    "history_resets_at_year_boundary": false
+  },
+  "limitations": [
+    "Matching observed outputs does not identify a unique original implementation.",
+    "No original train/validation split, scaler, model training or downstream row filtering can be inferred from this feature file alone.",
+    "Non-PM2.5 source fields have no missing values, so their hypothetical missing-value handling cannot be identified.",
+    "Feature availability is defined relative to the row timestamp; raw current pm25 must not be used to predict that same pm25.",
+    "Historical features cross year boundaries; this differs from the frozen experiment's partition-contained 72-hour windows."
+  ],
+  "formal_pipeline": {
+    "purpose": "post_hoc_input_equivalence_audit_no_training_or_new_evaluation",
+    "passed": true,
+    "split_checks": {
+      "train": {
+        "rows": 26304,
+        "sha256_matches": true,
+        "matches_raw_partition": true
+      },
+      "validation": {
+        "rows": 8760,
+        "sha256_matches": true,
+        "matches_raw_partition": true
+      },
+      "test_inputs": {
+        "rows": 8760,
+        "sha256_matches": true,
+        "matches_raw_partition": true
+      },
+      "test_labels": {
+        "rows": 8760,
+        "sha256_matches": true,
+        "matches_raw_partition": true
+      }
+    },
+    "clean_table_consumed_by_frozen_runners": false,
+    "clean_pm25_projection_equals_frozen_pm25_input": true,
+    "sample_counts": [
+      {
+        "partition": "train",
+        "horizon": 1,
+        "requested": 18332,
+        "valid_targets": 18271,
+        "missing_targets": 61,
+        "context_shape": [
+          18332,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "train",
+        "horizon": 6,
+        "requested": 18327,
+        "valid_targets": 18144,
+        "missing_targets": 183,
+        "context_shape": [
+          18327,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "train",
+        "horizon": 12,
+        "requested": 18321,
+        "valid_targets": 18026,
+        "missing_targets": 295,
+        "context_shape": [
+          18321,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "train",
+        "horizon": 24,
+        "requested": 18321,
+        "valid_targets": 17845,
+        "missing_targets": 476,
+        "context_shape": [
+          18321,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "validation",
+        "horizon": 1,
+        "requested": 6628,
+        "valid_targets": 6604,
+        "missing_targets": 24,
+        "context_shape": [
+          6628,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "validation",
+        "horizon": 6,
+        "requested": 6628,
+        "valid_targets": 6584,
+        "missing_targets": 44,
+        "context_shape": [
+          6628,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "validation",
+        "horizon": 12,
+        "requested": 6628,
+        "valid_targets": 6579,
+        "missing_targets": 49,
+        "context_shape": [
+          6628,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "validation",
+        "horizon": 24,
+        "requested": 6628,
+        "valid_targets": 6572,
+        "missing_targets": 56,
+        "context_shape": [
+          6628,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "test",
+        "horizon": 1,
+        "requested": 6768,
+        "valid_targets": 6747,
+        "missing_targets": 21,
+        "context_shape": [
+          6768,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "test",
+        "horizon": 6,
+        "requested": 6763,
+        "valid_targets": 6715,
+        "missing_targets": 48,
+        "context_shape": [
+          6763,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "test",
+        "horizon": 12,
+        "requested": 6757,
+        "valid_targets": 6700,
+        "missing_targets": 57,
+        "context_shape": [
+          6757,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      },
+      {
+        "partition": "test",
+        "horizon": 24,
+        "requested": 6745,
+        "valid_targets": 6689,
+        "missing_targets": 56,
+        "context_shape": [
+          6745,
+          72
+        ],
+        "raw_and_clean_contexts_identical": true
+      }
+    ],
+    "lstm_scalers": [
+      {
+        "horizon": 1,
+        "training_samples": 18271,
+        "mean": 99.20597076416016,
+        "population_std": 91.38651275634766,
+        "matches_saved_checkpoint": true
+      },
+      {
+        "horizon": 6,
+        "training_samples": 18144,
+        "mean": 99.33700561523438,
+        "population_std": 91.49956512451172,
+        "matches_saved_checkpoint": true
+      },
+      {
+        "horizon": 12,
+        "training_samples": 18026,
+        "mean": 99.51531982421875,
+        "population_std": 91.6349105834961,
+        "matches_saved_checkpoint": true
+      },
+      {
+        "horizon": 24,
+        "training_samples": 17845,
+        "mean": 99.80863952636719,
+        "population_std": 91.7931900024414,
+        "matches_saved_checkpoint": true
+      }
+    ],
+    "tree_features": {
+      "dimension": 18,
+      "offsets_from_origin_hours": [
+        0,
+        1,
+        2,
+        5,
+        11,
+        23,
+        47,
+        71
+      ],
+      "rolling_windows_hours": [
+        3,
+        6,
+        12,
+        24,
+        72
+      ],
+      "statistics": [
+        "mean",
+        "population_std"
+      ],
+      "includes_origin": true
+    },
+    "thresholds": {
+      "Q90": 218.0,
+      "Q95": 274.0
+    },
+    "source_sha256_unchanged": true,
+    "frozen_configuration_unchanged": true
+  }
+}

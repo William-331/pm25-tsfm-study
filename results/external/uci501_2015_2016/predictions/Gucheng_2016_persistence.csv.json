@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Gucheng",
+  "year": 2016,
+  "requests": 21460,
+  "scored_rows": 21261,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8640,
+  "sha256": "eb27fd02c6d20b2384a963390240d4a1c94ba9d6f6bcc112e4543e0705eaeaed",
+  "seconds": 0.412
+}

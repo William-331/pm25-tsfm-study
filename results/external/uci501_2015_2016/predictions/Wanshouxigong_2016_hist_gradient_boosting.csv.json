@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Wanshouxigong",
+  "year": 2016,
+  "requests": 23457,
+  "scored_rows": 23162,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8588,
+  "sha256": "64e45fde4955ecd7b7cb9b1659cc9e4e0175679d92b8b6aca92c4eaaa6052c18",
+  "seconds": 0.593
+}

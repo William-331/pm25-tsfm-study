@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Gucheng",
+  "year": 2015,
+  "requests": 21867,
+  "scored_rows": 21650,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8594,
+  "sha256": "cddde9d1b9d87c5926e6f87c753b0d0a7941132285a3d2a924519994ce68e4fe",
+  "seconds": 0.62
+}

@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Dongsi",
+  "year": 2015,
+  "requests": 22865,
+  "scored_rows": 22645,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8633,
+  "sha256": "607b10953cafcf555e3f6e684a00e75237a3f0717246e7b2285a07f2a5375df0",
+  "seconds": 0.508
+}

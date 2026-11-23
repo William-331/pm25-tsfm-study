@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Aotizhongxin",
+  "year": 2015,
+  "requests": 19990,
+  "scored_rows": 19651,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8544,
+  "sha256": "ddef4a63cdeb0e8480767e817608b3961dec399e227d1dd9f371593f89567af4",
+  "seconds": 0.48
+}

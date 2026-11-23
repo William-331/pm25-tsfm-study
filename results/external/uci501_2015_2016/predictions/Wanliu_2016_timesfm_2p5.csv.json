@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Wanliu",
+  "year": 2016,
+  "requests": 24684,
+  "scored_rows": 24495,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8681,
+  "sha256": "cd2765dea8298ea09e3e1cb4c334ab3a4d7ffd1292ce05104efe99b60e5a4b3e",
+  "seconds": 14.599
+}

@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Guanyuan",
+  "year": 2016,
+  "requests": 23876,
+  "scored_rows": 23599,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8644,
+  "sha256": "628fecdf0b2eaebff5014c5a932135ff60f61fee7283a96489b58aa831a1429f",
+  "seconds": 0.715
+}

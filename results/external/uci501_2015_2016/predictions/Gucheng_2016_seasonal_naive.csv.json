@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Gucheng",
+  "year": 2016,
+  "requests": 21460,
+  "scored_rows": 21261,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8640,
+  "sha256": "f86bbe22f96531b60de0bd4035631dd3a924b86526b15f9c51259f2fd84944d4",
+  "seconds": 0.502
+}

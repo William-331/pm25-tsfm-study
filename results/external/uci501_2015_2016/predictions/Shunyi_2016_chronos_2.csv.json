@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Shunyi",
+  "year": 2016,
+  "requests": 16669,
+  "scored_rows": 16382,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8463,
+  "sha256": "372a7a2d821327ed2f9377b37a2f9a0c01cc6cdc738bf2934d805075e4f87b5a",
+  "seconds": 4.075
+}

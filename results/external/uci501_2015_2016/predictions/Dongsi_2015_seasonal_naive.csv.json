@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Dongsi",
+  "year": 2015,
+  "requests": 22865,
+  "scored_rows": 22645,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8633,
+  "sha256": "2fda5edf68b0f66ba3b63ad0ef6c8d3bfd21a810aa99832046b1c14ddd3e1f16",
+  "seconds": 0.548
+}

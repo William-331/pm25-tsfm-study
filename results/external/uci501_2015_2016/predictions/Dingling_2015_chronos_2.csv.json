@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Dingling",
+  "year": 2015,
+  "requests": 26996,
+  "scored_rows": 26791,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8651,
+  "sha256": "c87a57e4c6bb825a6154ccf67a772af536ab95725f3353b3f1f910bde2cf0c21",
+  "seconds": 6.348
+}

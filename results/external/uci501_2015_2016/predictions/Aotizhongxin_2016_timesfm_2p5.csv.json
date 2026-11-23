@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Aotizhongxin",
+  "year": 2016,
+  "requests": 21877,
+  "scored_rows": 21658,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8607,
+  "sha256": "8bfcb9c5f3ae10f7ab71fea40e06a1933790211aee7a967cf6e86eccd6f4825a",
+  "seconds": 12.802
+}

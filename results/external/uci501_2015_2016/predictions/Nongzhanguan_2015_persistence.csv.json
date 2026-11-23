@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Nongzhanguan",
+  "year": 2015,
+  "requests": 21149,
+  "scored_rows": 20850,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8506,
+  "sha256": "a8bb1cf9b269986e29a622fb11f2e7f63db0ed7c6a0edc4e656f6cae0e2a4011",
+  "seconds": 0.403
+}

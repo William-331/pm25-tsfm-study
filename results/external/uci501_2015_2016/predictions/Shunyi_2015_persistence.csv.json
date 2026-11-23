@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Shunyi",
+  "year": 2015,
+  "requests": 19221,
+  "scored_rows": 19012,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8636,
+  "sha256": "b4e4eefe43dc052f2ae0f5dd4e8936ea3f5d06698b739fe9a9050cde2d2b635a",
+  "seconds": 0.377
+}

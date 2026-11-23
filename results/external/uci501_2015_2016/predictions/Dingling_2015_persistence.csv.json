@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Dingling",
+  "year": 2015,
+  "requests": 26996,
+  "scored_rows": 26791,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8651,
+  "sha256": "7d059a028fb32c0b244dd41a83f0a0c641899267798d847469aa8e5fd8b0857f",
+  "seconds": 0.579
+}

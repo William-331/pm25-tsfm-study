@@ -1,0 +1,10 @@
+{
+  "prediction_files": 144,
+  "saved_predictions": 3086934,
+  "independent_regression_rows": 2592,
+  "macro_average_recomputed": true,
+  "equal_sample_counts": true,
+  "h24_baselines_identical": true,
+  "all_output_hashes_match": true,
+  "status": "passed"
+}

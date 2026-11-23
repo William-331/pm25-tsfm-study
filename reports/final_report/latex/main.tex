@@ -1,0 +1,442 @@
+\documentclass[10pt,conference,letterpaper]{IEEEtran}
+% Editable source: compile with XeLaTeX + BibTeX, pdfLaTeX + BibTeX, or Tectonic.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\fi
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\urlstyle{same}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ind}{\mathbb{I}}
+\newcommand{\unit}{\ensuremath{\mu\mathrm{g}/\mathrm{m}^{3}}}
+\setlength{\emergencystretch}{1em}
+\pagestyle{plain}
+\begin{document}
+\title{Reliability of Time Series Foundation Models\\During High PM2.5 Pollution in Beijing}
+\author{\IEEEauthorblockN{Group 21: Yongzheng Piao, Junwei Zhang, Zhuoru Yang, Kangzhe Huang, Rui Yu}
+\IEEEauthorblockA{AI 3003: Neural Networks and Deep Learning\\Final Project Report}}
+\maketitle
+\thispagestyle{plain}
+% (a) Abstract
+\begin{abstract}
+Does a model with lower average forecast error also predict severe pollution more accurately? We compare six methods using the same 72-hour PM2.5 history at four horizons. We fit and select models on a Beijing series from 2010--2013, evaluate on 2014, then apply the frozen models to 12 Beijing stations in 2015--2016. On the original series, histogram gradient boosting reduces 24-hour overall mean absolute error (MAE) from 66.07 to 58.76 \unit{} relative to persistence, but increases MAE during hours above the source-training 90th percentile (Q90) from 128.01 to 170.24. The same reversal appears at 9 of 12 external stations for the tree and 11 of 12 for a PyTorch LSTM. Model rankings transfer less well: Chronos-2 leads on Q90 hours at 6 and 12 hours in 2014, while persistence leads at both horizons across the external stations. On the original series, episode detection also yields less advance warning than its hit rate suggests. These results support selecting forecasts against the pollution conditions and lead times that matter for their intended use.
+\end{abstract}
+\begin{IEEEkeywords}PM2.5 forecasting, time series foundation models, LSTM, high-concentration evaluation, data preprocessing.\end{IEEEkeywords}
+% (b) Introduction
+\section{Introduction}
+Fine particulate pollution is a public-health concern, as reflected in the World Health Organization air-quality guidelines \cite{who}. A forecast can help describe likely concentration changes, but its value depends on the period being predicted. A small error during an ordinary hour and a missed sharp increase during a pollution episode can have different practical consequences. This report studies that distinction through forecasting metrics rather than through a deployed warning service.
+
+The Beijing record provides a useful historical case. Its observations span several years with substantial variation, and the associated study discusses pollution severity and weather effects \cite{liang,uci}. We develop the models on this single series, then evaluate their transfer to twelve stations in a second Beijing dataset. At each forecast origin all six models see the same station history. Meteorological fields are available in the source data, but are excluded from the main comparison because future measured weather would not generally be known at the forecast origin.
+
+The research question is whether foundation models retain an advantage during high-concentration hours, and whether that advantage agrees with their overall ranking. Our contribution is an empirical comparison using shared forecast requests, explicit preprocessing reconstruction and complementary hour-level and episode-level analysis. With the models frozen, we test which ranking patterns recur across sites and later years. The 24-hour trade-off between average and severe-hour error recurs across most sites; the identity of the best severe-hour model at intermediate horizons changes.
+
+\subsection{Problem statement and scope}
+
+We study hourly point forecasting at four lead times under a fixed information constraint. A prediction is issued immediately after observing the current hour, using only the preceding 72 PM2.5 measurements, including that hour. The evaluation asks three linked questions: which model minimizes aggregate error; whether the ranking survives conditioning on high observed concentrations; and whether threshold-based episode detection implies advance notice of an onset. The last question distinguishes explaining an already elevated series from anticipating a new episode.
+
+The scope is a controlled comparison of available methods. A target-trained PyTorch neural network supplies the deep-learning component; pretrained forecasting networks supply a transfer-learning comparison; and simple and tree-based methods test whether architectural complexity produces a practical advantage. The study contributes an auditable connection between supplied data and actual model inputs, a shared request interface, and an analysis of disagreements between evaluation objectives. The cross-station comparison uses regression errors; episode and warning analyses use the original 2014 series.
+
+% (c) Related works and existing techniques
+\section{Related works and existing techniques}
+\subsection{Historical pollution data and conventional forecasting}
+Liang et al. examine the severity of Beijing PM2.5 pollution and its relationship with weather and other historical conditions \cite{liang}. The UCI distribution provides hourly PM2.5 measured at the US Embassy and meteorological measurements from Beijing Capital International Airport \cite{uci}. These sources motivate a historical pollution study, but the two measurement locations also make it important to distinguish the target from possible explanatory variables. Our task is forecasting a concentration series, not estimating the causal effect of meteorology or policy.
+
+Persistence and seasonal naive forecasts are useful controls because environmental series can retain substantial short-term dependence. Persistence carries the most recent concentration forward; seasonal naive reuses the observation from the previous day at the target hour. A complex model should therefore be compared with these controls under identical sample eligibility, rather than being judged only against another learned architecture. Forecast-accuracy measures also emphasize different aspects of an error distribution \cite{accuracy}. We report both absolute and squared-error summaries, then condition them on observed concentration.
+
+\subsection{Models fitted to the target series}
+LSTM networks use gated recurrent states to represent sequential information \cite{lstm}. Our implementation is deliberately small: a single recurrent layer followed by a linear output, trained separately for each horizon. Adam supplies the optimization method \cite{adam}. This choice lets us study a neural model trained on the available series without attributing its performance to a large search over architectures.
+
+Gradient boosting builds an additive predictor through successive corrections to a loss function \cite{boosting}. We use scikit-learn's histogram-based gradient boosting implementation \cite{sklearn}, with historical values and summary statistics as inputs. The implementation is scikit-learn's HistGradientBoostingRegressor. The feature representation also differs from the LSTM representation, although both are computed from the same 72 observations.
+
+\subsection{Transformers and pretrained time series models}
+The Transformer introduced attention-based sequence modeling without recurrence \cite{attention}. PatchTST applies a patch representation to time series \cite{patchtst}, while Temporal Fusion Transformers address interpretable multi-horizon forecasting with heterogeneous inputs \cite{tft}. These works provide architectural context; neither model is included in our experiment. They also show why a fair comparison must specify the available variables and history length rather than treating all Transformer systems as equivalent.
+
+TimesFM develops a decoder-only foundation model for forecasting across series \cite{timesfm}. Chronos studies a language-model-inspired approach using scaled and quantized time-series values \cite{chronos}. Chronos-2 is a later model that supports univariate, multivariate and covariate-informed forecasting \cite{chronos2}; it is the version actually evaluated here. Moirai provides another example of universal forecasting through training across diverse series \cite{moirai}. These publications establish the motivation for transfer, but their benchmark results do not guarantee performance on Beijing pollution extremes.
+
+We distinguish the original TimesFM paper from the TimesFM 2.5 software and weights used in this project. Likewise, the original Chronos tokenization description is background rather than a claim about every internal operation of Chronos-2. Our comparison asks whether these available pretrained models work under one fixed input policy. It does not test covariate use, fine-tuning or the full capacity of either foundation model. Following the concern for genuine out-of-sample evaluation discussed by Tashman \cite{oos}, we also report the actual history of test exposure instead of assuming that a chronological split alone guarantees an untouched test.
+
+\subsection{Position of this study}
+
+The existing techniques differ in what is transferred and what is fitted locally. Persistence transfers the most recent level through time, boosting fits a nonlinear map from summary features, and LSTM fits recurrent dynamics from the target record. Foundation models transfer parameters learned from other series and then use the supplied context at inference. Fixing the observed history makes these alternatives comparable as input policies, even though their feature maps and parameter counts differ. It does not equalize their pretraining data or computational cost.
+
+This distinction also limits the interpretation of the experiment. Patch-based attention, covariate processing and universal pretraining motivate the comparison, but are not independently varied components here. A foundation model's original benchmark and this historical pollution task differ in domain and evaluation focus. Our analysis therefore tests how these forecasting interfaces perform on Beijing station histories. Accuracy measures and out-of-sample evaluation principles \cite{accuracy,oos} guide the reporting of that limited empirical question.
+
+% (d) Methodology
+\section{Methodology}
+\subsection{Source data and chronological preprocessing}
+The complete source CSV contains 43,824 hourly rows from 1 January 2010 to 31 December 2014 and 13 columns, including a row identifier, time components, PM2.5 and weather fields \cite{uci}. PM2.5 is missing in 2,067 rows, or 4.72\%. The selected source is identified by a recorded SHA-256 hash. A second local CSV contains only 38,780 rows and is not used as a substitute. Concentrations are expressed in $\mu$g/m$^3$ throughout this report.
+
+
+
+The loader constructs a timestamp from year, month, day and hour, sorts the formal sequence and rejects duplicate or non-hourly timestamps. It preserves missing hours in the time grid. Partition files and their hashes are saved before model access. Test timestamps and non-target fields are stored separately from test PM2.5 labels. No random split of the complete series is performed.
+
+\input{tables/splits}
+\subsection{Reconstruction of the supplied feature table}
+A supplied table named air\_clean(1).csv contains the same 43,824 timestamps and 38 columns. Its observable transformations were independently reconstructed, rather than recovered from its original author's training code. The reconstruction removes the row identifier, renames pm2.5 to pm25, constructs datetime, changes the wind label cv to CV, and adds eight missingness indicators. It also adds hour and month sine/cosine encodings, Monday-based day of week, lags of 1, 2, 3, 6, 12, 24 and 48 hours, and past-window means of 3, 6, 12 and 24 hours.
+
+The old rolling columns use shift(1) before rolling, with at least one valid past observation. The trainable flag checks only whether the current PM2.5 is present. It is not a check that all historical features are complete. The reconstructed table matches all 1,665,312 cells at absolute numeric tolerance 10$^{-10}$, with matching timestamps, categories and missing positions. Original PM2.5 values and missing values are retained; there is no observed filling, clipping or scaling between the two files.
+
+
+The reconstruction can be described without implying that the original author's program was recovered. For an hour index $r$, the old lag and rolling-mean columns are
+\begin{align}
+\operatorname{lag}_{\ell}(r)&=y_{r-\ell},\label{eq:oldlag}\\
+\operatorname{roll}_{w}(r)&=\frac{\sum_{j\in V_{r,w}}y_j}{|V_{r,w}|}.
+\label{eq:oldroll}
+\end{align}
+Here $\ell\in\{1,2,3,6,12,24,48\}$, $w\in\{3,6,12,24\}$, and $V_{r,w}$ contains the finite observations at indices $r-w\leq j<r$; an empty $V_{r,w}$ produces a missing value. Thus the rolling calculation excludes the current value and tolerates partial past windows. Hour and month encodings use $(\sin(2\pi a/P),\cos(2\pi a/P))$, with $(a,P)=(\mathrm{hour},24)$ or $(\mathrm{month},12)$; Monday is day zero. The missing flags indicate observed absence and do not fill it. The flag called \texttt{trainable} is simply $\Ind[y_r\text{ finite}]$. Among its 41,757 true rows, 2,922 still lack at least one old historical feature; only 38,835 rows have all those features. This explains why that flag cannot define the formal model's training population.
+
+\subsection{Formal model inputs and missingness policy}
+The frozen experiment does not read all 38 processed columns. It reads the raw-derived partitions and selects the PM2.5 history. Projecting the supplied table to datetime and pm25, renaming these to the formal fields, and applying the real sample builder produces identical contexts and metadata for all three partitions and four horizons. This establishes data equivalence while avoiding a false claim that the model used the old calendar, weather or lag columns.
+
+Formal samples contain 72 consecutive finite historical values. A missing value anywhere in that context excludes the window; we do not interpolate it. Missing future targets are retained as unavailable labels until scoring. Old historical features continue across year boundaries, whereas formal windows stay inside their partition. The distinction matters at the 2012/2013 and 2013/2014 boundaries and is preserved in the implementation.
+
+
+Let $P$ denote one chronological partition, $t$ a forecast origin, and $h\in\mathcal H=\{1,6,12,24\}$ a horizon in hours. The common task is
+\begin{equation}
+\mathbf{x}_t=(y_{t-71},\ldots,y_t)\in\R^{72},\qquad
+\widehat y_{t+h|t}=f_h(\mathbf{x}_t).\label{eq:task}
+\end{equation}
+The request and scoring sets differ:
+\begin{align}
+\mathcal R_{P,h}=\{t:\;&t-71,t,t+h\in P,\nonumber\\[-2pt]
+ &y_{t-j}\text{ finite for every }j=0,\ldots,71\},\label{eq:requests}\\
+\mathcal S_{P,h}=\{t\in\mathcal R_{P,h}:\;&y_{t+h}\text{ finite}\}.\label{eq:score}
+\end{align}
+Membership in $P$ refers to the original uninterrupted hourly grid. Fitting uses $\mathcal S_{\mathrm{train},h}$. Validation and Test issue requests on $\mathcal R_{P,h}$ and attach the label afterwards. Removing missing rows first would compress elapsed time and turn an apparent 72-step context into more than 72 hours; that operation is excluded. A context cannot borrow values from the previous partition, even though the previous year could be available in a different deployment policy.
+
+Forecast requests expose only origin, horizon and a read-only copy of the context. Future-target availability is withheld as well as the future target itself. This prevents models from conditioning prediction on a label-validity flag. After prediction, all models at a given horizon are scored on the same finite target--prediction pairs. The target projection of the supplied feature table reproduces all 12 partition--horizon context groups, while its extra columns remain outside the recorded model inputs.
+
+\subsection{Persistence and daily seasonal baselines}
+Persistence and daily seasonal naive operate directly in concentration units and require no fitted parameters. Their indices are defined on the common hourly context.
+
+
+The two parameter-free predictors are
+\begin{align}
+\widehat y^{\mathrm{P}}_{t+h|t}&=y_t,\label{eq:persistence}\\
+\widehat y^{\mathrm{SN}}_{t+h|t}&=y_{t+h-24}.\label{eq:seasonal}
+\end{align}
+The seasonal index lies between $t-23$ and $t$ for the chosen horizons, so it always belongs to the shared context. At $h=24$, Eq.~\eqref{eq:seasonal} reduces to Eq.~\eqref{eq:persistence}. This identity supplies a useful consistency check on the saved scores and a reason to avoid treating the last-column equality as a separate empirical finding.
+
+\subsection{Histogram gradient boosting}
+The tree model uses 18 features derived from the shared context. Eight are observations at offsets 0, 1, 2, 5, 11, 23, 47 and 71 hours before t. The other ten are means and population standard deviations over the most recent 3, 6, 12, 24 and 72 hours. These statistics include y(t), since the target is in the future. They differ from the supplied table's shift-first rolling columns, whose row represents the current concentration.
+
+The model minimizes squared error. Candidate maximum leaf counts are 15 and 31, each with 150 boosting iterations, learning rate 0.05, L2 regularization 1 and random state 3003. Internal early stopping is disabled to avoid an implicit random validation split. Validation MAE selects the 15-leaf candidate at every horizon. No global scaler, weather value or calendar feature enters this model.
+
+
+For offsets $D=\{0,1,2,5,11,23,47,71\}$ and widths $W=\{3,6,12,24,72\}$, define
+\begin{align}
+\bar y_{t,w}&=\frac1w\sum_{j=0}^{w-1}y_{t-j},\label{eq:treemean}\\
+s_{t,w}&=\sqrt{\frac1w\sum_{j=0}^{w-1}(y_{t-j}-\bar y_{t,w})^2},\label{eq:treestd}\\
+\boldsymbol\phi_t&=\big((y_{t-d})_{d\in D},(\bar y_{t,w},s_{t,w})_{w\in W}\big)
+\in\R^{18}.\label{eq:features}
+\end{align}
+Unlike Eq.~\eqref{eq:oldroll}, these statistics include the current observation and require complete context. The selected predictor has the additive form
+\begin{equation}
+\widehat y^{\mathrm{GB}}_{t+h|t}=b_h+
+\eta\sum_{k=1}^{150}T_{h,k}(\boldsymbol\phi_t),\qquad \eta=0.05,
+\label{eq:boost}
+\end{equation}
+where $b_h$ is the fitted initial prediction and $T_{h,k}$ denotes a regression tree fitted at boosting iteration $k$. Scikit-learn handles histogram splits and regularized leaf updates \cite{sklearn}; Eq.~\eqref{eq:boost} states the prediction form, not a reimplementation of those numerical routines. Each horizon has a separately fitted ensemble. The small candidate set tests tree capacity while holding the input representation and iteration count fixed.
+
+\subsection{LSTM architecture and training objective}
+The neural predictor has input size one, one LSTM layer and a linear readout from the final hidden state. The candidate hidden sizes are 32 and 64; 32 is selected for all horizons by validation MAE. Both candidates use Adam, learning rate 0.001, 30 epochs, batches of 128, no dropout and seed 3003 \cite{lstm,adam}. Training batches are shuffled within Training, while the data partitions remain chronological. There is no validation-based early stopping.
+
+For each horizon, valid training contexts and targets are converted to float32. The mean $\mu$ and population standard deviation $\sigma$ are calculated over every element of that horizon's eligible training-context matrix. Both inputs and targets are transformed using (value $-$ $\mu$)/$\sigma$. Overlapping windows repeat observations, so these statistics differ from a single pass over the raw training series. Validation and Test use the saved training parameters, and predictions are transformed back to concentration units. The input tensor has shape N $\times$ 72 $\times$ 1. Recomputed scalers match the saved checkpoint exactly.
+
+
+Write $N_h=|\mathcal S_{\mathrm{train},h}|$. The horizon-specific scaling parameters are
+\begin{align}
+\mu_h&=\frac{1}{72N_h}\sum_{t\in\mathcal S_{\mathrm{train},h}}
+       \sum_{j=0}^{71}y_{t-j},\label{eq:scale1}\\
+\sigma_h^2&=\frac{1}{72N_h}\sum_{t\in\mathcal S_{\mathrm{train},h}}
+       \sum_{j=0}^{71}(y_{t-j}-\mu_h)^2.\label{eq:scale2}
+\end{align}
+The implementation computes these reductions in float32; the equations describe the weighting, and checkpoint values determine inference. For zero variance the code substitutes scale one. The transformed input and target are
+\begin{equation}
+z_{t,j}=\frac{y_{t-72+j}-\mu_h}{\sigma_h},\quad
+\widetilde y_{t+h}=\frac{y_{t+h}-\mu_h}{\sigma_h},\quad j=1,\ldots,72.
+\label{eq:standardize}
+\end{equation}
+For the selected hidden width $d=32$, let $\mathbf q_j=[\mathbf u_{j-1};z_{t,j}]$, where $\mathbf u_j\in\R^d$ is the hidden state and $\mathbf c_j\in\R^d$ is the cell state. Starting from zero states, the recurrent update \cite{lstm} is
+\begin{align}
+\mathbf i_j&=\operatorname{sigmoid}(W_i\mathbf q_j+\mathbf b_i),&
+\mathbf f_j&=\operatorname{sigmoid}(W_f\mathbf q_j+\mathbf b_f),\label{eq:gates1}\\
+\mathbf o_j&=\operatorname{sigmoid}(W_o\mathbf q_j+\mathbf b_o),&
+\mathbf g_j&=\tanh(W_g\mathbf q_j+\mathbf b_g),\label{eq:gates2}\\
+\mathbf c_j&=\mathbf f_j\odot\mathbf c_{j-1}+\mathbf i_j\odot\mathbf g_j,&
+\mathbf u_j&=\mathbf o_j\odot\tanh(\mathbf c_j).\label{eq:state}
+\end{align}
+Here $\odot$ denotes elementwise multiplication, $W_{\bullet}\in\R^{d\times(d+1)}$, and $\mathbf b_{\bullet}\in\R^d$. The biases in this notation combine PyTorch's input and recurrent biases. The last state supplies a scalar readout, and the original-unit prediction is
+\begin{equation}
+\widehat y^{\mathrm{LSTM}}_{t+h|t}
+=\mu_h+\sigma_h(\mathbf w_h^\top\mathbf u_{72}+a_h).
+\label{eq:readout}
+\end{equation}
+The fitted parameters minimize minibatch approximations to
+\begin{equation}
+\mathcal L_h=\frac1{N_h}\sum_{t\in\mathcal S_{\mathrm{train},h}}
+\left(\mathbf w_h^\top\mathbf u_{72}+a_h-\widetilde y_{t+h}\right)^2.
+\label{eq:loss}
+\end{equation}
+Adam \cite{adam} updates this objective for 30 complete epochs. No high-concentration weight, threshold penalty or episode loss is included. Since $\sigma_h$ is a fixed training constant, standardized MSE is original-unit MSE divided by $\sigma_h^2$ for a given horizon. Scaling changes numerical conditioning without redefining which training examples receive greater weight within that horizon. MAE is used later for candidate selection, so the fitting loss and selection criterion serve different roles.
+
+\input{tables/scalers}
+\subsection{Fixed foundation-model inference}
+TimesFM 2.5 and Chronos-2 receive the same raw-unit contexts without target-series fitting. TimesFM is configured for a maximum 24-hour prediction and uses its point output at each required horizon. Its wrapper enables the library's input normalization. Chronos-2 uses the median forecast through its official interface. The project adds no separate Chronos scaler; this does not imply an absence of normalization inside the model library.
+
+Zero-shot means that project training does not fit these models to Beijing targets. It does not establish that the series was absent from all pretraining sources. Local revisions and artifact hashes are recorded so the model names identify the weights actually used. The original model publications provide background \cite{timesfm,chronos,chronos2}, while project manifests record the implementation versions.
+
+
+Denote the frozen TimesFM inference map by $F_{\theta}^{(h)}$ and the Chronos-2 output tensor by $C_{\psi}^{(h)}$, with the latter indexed by variate, quantile and lead. The adapters return
+\begin{align}
+\widehat y^{\mathrm{TF}}_{t+h|t}&=[F_{\theta}^{(h)}(\mathbf x_t)]_{h-1},\label{eq:tf}\\
+\widehat y^{\mathrm{C2}}_{t+h|t}&=\operatorname{median}_{q}
+ [C_{\psi}^{(h)}(\mathbf x_t)]_{0,q,h-1}.\label{eq:c2}
+\end{align}
+Indices in these equations follow the zero-based array indexing used in the wrappers. Chronos-2 is called with prediction length $h$, context length 72 and batch size 256. The median in Eq.~\eqref{eq:c2} is taken across returned quantile values; it is not an average over separately trained runs. TimesFM is compiled with maximum context 72 and maximum horizon 24. Its recorded configuration enables input normalization, a continuous quantile head, flip invariance, positive-value inference and quantile-crossing correction. The paper evaluates the point output, without a separate probabilistic calibration study.
+
+Both wrappers copy contexts before external-library calls so that inference cannot mutate the common requests. Their protocol-compatible \texttt{fit} methods perform no target-series parameter update. Thus $\theta$ and $\psi$ stay fixed during this project. These equations define the actual adapter operations; they make no claim to reproduce the complete pretrained architectures or proprietary pretraining data.
+
+% (e) Experimental study and result analysis
+\section{Experimental study and result analysis}
+\subsection{Selection, frozen artifacts and evaluation population}
+Candidate settings for the tree and LSTM are selected using 2013 validation MAE, independently for each horizon. The foundation models run with fixed zero-shot settings. The selected artifacts, configuration, split hashes and source hashes are stored in a freeze record. Models receive read-only forecast requests containing origin, horizon and context. They do not receive future targets or flags revealing whether a future label exists. Predictions are generated before targets are attached for scoring.
+
+
+
+Table~\ref{tab:counts} distinguishes requested forecasts from valid scoring targets. For example, 6,768 test requests exist at one hour, but only 6,747 have observed targets. Counts are shared across models within a horizon; they differ across horizons. A model's results are not compared using a separately filtered set. All figures and tables here use the saved six-model run 20261110T155715Z, not a new evaluation.
+
+\input{tables/counts}
+
+For a candidate index $k$, selection is performed independently at each horizon:
+\begin{equation}
+k_h^*=\arg\min_k\frac1{|\mathcal S_{\mathrm{val},h}|}
+\sum_{t\in\mathcal S_{\mathrm{val},h}}
+|\widehat y^{(k)}_{t+h|t}-y_{t+h}|.\label{eq:select}
+\end{equation}
+Training fits the candidates; Validation chooses between them; the current Test table evaluates the selected artifacts. This is a small capacity comparison, rather than a broad hyperparameter optimization. The four horizons need not have chosen the same candidate, but in the saved runs they did. Table~\ref{tab:candidates} supplies the underlying development evidence. The 32-unit LSTM wins by only about 0.010 at one hour, so that particular capacity preference is weak descriptive evidence. Increasing hidden size does not reliably improve validation MAE in this candidate set.
+
+\input{tables/candidates}
+
+The foundation models use the fixed interface settings in Methodology; they are not selected by 2014 performance. Final source, configuration, split and checkpoint hashes are recorded before running the saved evaluation. The manifest hashes of its four output files were checked again for this report. The tables use 161,106 saved model predictions, comprising 26,851 scored origin--horizon pairs for each of six models. No model training or final evaluation was rerun to prepare the manuscript.
+
+\subsection{Regression and threshold-classification metrics}
+For finite target--prediction pairs, MAE is the mean absolute forecast error, RMSE is the square root of mean squared error, and bias is the mean of prediction minus observation. MAE describes typical error magnitude, while RMSE gives greater weight to large errors \cite{accuracy}. Negative bias indicates underprediction. All three are calculated in the original concentration units.
+
+High-concentration regression metrics select hours by the observed target exceeding a fixed threshold. Q90 = 218 and Q95 = 274 $\mu$g/m$^3$ are computed using all nonmissing Training observations, not the subset of eligible windows. They are study-specific quantiles rather than official pollution categories. Hour-level precision, recall and F1 compare predicted and observed exceedances across all scored hours. The high-concentration regression subset and the classification denominator must therefore not be confused.
+
+
+For one horizon, let $e_t=\widehat y_{t+h|t}-y_{t+h}$ and let $S$ be its finite scoring set. We compute
+\begin{align}
+\operatorname{MAE}(S)&=\frac1{|S|}\sum_{t\in S}|e_t|,\label{eq:mae}\\
+\operatorname{RMSE}(S)&=\sqrt{\frac1{|S|}\sum_{t\in S}e_t^2},\label{eq:rmse}\\
+\operatorname{Bias}(S)&=\frac1{|S|}\sum_{t\in S}e_t.\label{eq:bias}
+\end{align}
+For threshold $q$, high-concentration regression uses
+\begin{equation}
+S_q=\{t\in S:y_{t+h}>q\},\quad q\in\{218,274\}.
+\label{eq:high}
+\end{equation}
+In contrast, pointwise classification operates over all $S$. With $a_t=\Ind[y_{t+h}>q]$ and $b_t=\Ind[\widehat y_{t+h|t}>q]$, the counts and scores are
+\begin{align}
+\mathrm{TP}&=\sum_{t\in S}a_tb_t,&
+\mathrm{FP}&=\sum_{t\in S}(1-a_t)b_t,\nonumber\\
+\mathrm{FN}&=\sum_{t\in S}a_t(1-b_t),\label{eq:counts}\\
+\mathrm{Precision}&=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},&
+\mathrm{Recall}&=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\label{eq:pr}\\
+F_1&=\frac{2\,\mathrm{Precision}\,\mathrm{Recall}}
+{\mathrm{Precision}+\mathrm{Recall}}.\label{eq:f1}
+\end{align}
+The code returns zero for a zero denominator in pointwise precision, recall or $F_1$; it does not add an arbitrary smoothing constant. A low MAE on $S_q$ and a high $F_1$ on $S$ measure different properties. The first conditions on a severe observation and quantifies its concentration error. The second also penalizes predicted exceedances during ordinary hours, which the conditioned regression subset omits.
+
+\subsection{Episode, peak and advance-warning definitions}
+Observed and forecast episodes are formed on the hourly grid covered by saved scored targets. Missing or uncovered hours end a run; no gap is merged. The union of saved target times defines a common observed grid for all models and horizons.
+
+
+Let an observed episode $E_j=[s_j,e_j]$ be a maximal consecutive run of finite targets strictly above $q$. Its matching window is $W_j=[s_j-3,e_j+3]$ in hours. For a model and horizon, write $\widehat y^{(h)}_{\tau}=\widehat y_{\tau|\tau-h}$. The hit indicator and project episode score are
+\begin{align}
+H_j&=\Ind[\exists\tau\in W_j:\widehat y^{(h)}_\tau>q],\label{eq:hit}\\
+\mathrm{CSI}&=\frac{H}{H+M+A},\quad
+H=\sum_jH_j,\quad M=J-H.\label{eq:csi}
+\end{align}
+Here $J$ is the number of observed episodes and $A$ counts forecast episodes with no overlap with any expanded observed window. No one-to-one assignment is imposed: one forecast episode can overlap more than one observed window. The implementation leaves the episode ratio undefined if its total denominator is zero. A large tolerance can improve this detection score without producing an earlier useful forecast.
+
+For episodes with a finite forecast in $W_j$, the peak error and signed timing error are
+\begin{align}
+\Delta p_j&=\max_{\tau\in W_j}\widehat y^{(h)}_\tau
+            -\max_{\tau\in E_j}y_\tau,\label{eq:peak}\\
+\Delta\tau_j&=\underset{\tau\in W_j}{\arg\max}\widehat y^{(h)}_\tau
+             -\underset{\tau\in E_j}{\arg\max}y_\tau.\label{eq:timing}
+\end{align}
+Finite values are used in the first maximum, with the first occurrence breaking a tie; positive timing error means a later predicted peak. The observed maximum belongs to the episode itself, while the predicted maximum can fall in the tolerance margin. Episodes with no finite forecast in the expanded window are excluded from these peak summaries, so their denominator need not equal $J$.
+
+Advance-warning lead time is stricter and aggregates all four horizons:
+\begin{equation}
+\begin{aligned}
+L_j=\max\big(&\{s_j-o:\ o<s_j,\ \tau\in E_j,\\
+ &\widehat y_{\tau|o}>q,\ \tau-o\in\mathcal H\}\cup\{0\}\big).
+\end{aligned}
+\label{eq:lead}
+\end{equation}
+It is zero for an episode without an advance warning. A target inside the episode is necessary, and the issue time must precede onset. The isolated subset requires at least 24 non-episode hours since the preceding episode; the first episode, whose preceding gap is unknown in the recorded grid, is not automatically isolated. These rules prevent a tolerant episode hit from being described as a guaranteed advance warning.
+
+\subsection{Overall forecasting accuracy}
+\input{tables/mae}
+\input{tables/rmse}
+Tables~\ref{tab:mae} and~\ref{tab:rmse} report overall test MAE and RMSE. LSTM has the lowest MAE at one hour and six hours, 11.38 and 37.65 $\mu$g/m$^3$. The tree is lowest at 12 and 24 hours, 51.53 and 58.76. The LSTM's one-hour MAE is about 4.2\% below persistence, while the tree's 24-hour MAE is about 11.1\% lower. These are descriptive differences from the saved run; no significance test or confidence interval was produced.
+
+
+
+The foundation models remain close to persistence over much of the range. Chronos-2 slightly improves persistence MAE at six, 12 and 24 hours, but is worse at one hour. TimesFM is slightly worse than persistence MAE at all four horizons, although its one-hour RMSE is lower. Thus, a model can reduce the influence of some large errors without reducing average absolute error. There is no broad zero-shot advantage in overall MAE in this experiment.
+
+The daily seasonal baseline is weak at short horizons. Its one-hour MAE is 67.06, compared with 11.88 for persistence. Reusing yesterday's target-hour value loses information about the current pollution level. As the horizon approaches 24 hours, persistence and seasonal naive become the same forecast, explaining their matching final column.
+
+Overall error increases with horizon for the stronger models, but the size of that increase differs. The trained models have a clear advantage at 24 hours in the aggregate. The next section tests whether that advantage also holds where observed concentrations exceed the training thresholds. Since extreme hours are a minority of scored targets, good performance during ordinary hours can dominate the overall average.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/overall_errors.png}
+\caption{Overall test errors from the saved run. Each model uses the same eligible samples within a horizon; the two seasonal baselines coincide at 24 hours.}
+\label{fig:overall_errors}
+\end{figure*}
+\subsection{High-concentration errors and conditional bias}
+\input{tables/q90}
+\input{tables/q95}
+Table~\ref{tab:q90} shows a different ranking. At one hour, LSTM gives the lowest Q90 MAE, 24.06 $\mu$g/m$^3$. At six and 12 hours, Chronos-2 is lowest, 78.41 and 111.65, compared with persistence at 80.13 and 112.07. These improvements are small and should not be interpreted as established superiority. At 24 hours, persistence is strongest at 128.01; the tree and LSTM rise to 170.24 and 172.80 despite their better overall performance.
+
+
+
+The conditional bias makes the failure pattern clearer. At 24 hours, mean error on Q90 targets is $-$102.27 for persistence, $-$121.36 for Chronos-2, $-$146.81 for TimesFM, $-$165.86 for the tree and $-$170.93 for LSTM. All models tend to underpredict high concentrations. The tree's overall mean error is only +1.71, and LSTM's is +3.62, demonstrating that near-zero aggregate bias can coexist with severe conditional underprediction.
+
+Q95 provides a sensitivity check with a smaller and more extreme target subset. At six hours, Chronos-2 has Q95 MAE 88.76, compared with 91.71 for persistence and 126.74 for LSTM. At 24 hours, persistence gives 139.12, while LSTM gives 209.21. The reversal between overall and high-concentration performance therefore remains when the threshold is raised.
+
+This pattern is consistent with forecasts moving toward common concentration levels as the horizon grows. However, this is an interpretation of the observed errors rather than a causal finding about the loss function or pretraining. The experiment does not include a weighted-loss ablation or model fine-tuning, so it cannot identify which mechanism produces the smoothing. The defensible conclusion is that selecting by overall MAE does not guarantee the lowest error during observed high pollution.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/high_errors.png}
+\caption{Q90-conditioned MAE and bias. Negative bias denotes underprediction; aggregate error and conditional error favor different models.}
+\label{fig:high_errors}
+\end{figure*}
+
+The conditional comparison is supported by different sample counts at each horizon, rather than an identical set of severe hours across all leads. There are 627, 629, 618 and 585 scored Q90 targets at 1, 6, 12 and 24 hours, respectively. Within any one horizon the population is common to all six models. Therefore, the comparison between models at a fixed horizon is controlled by the shared sample set, while the change across horizons also reflects the eligibility boundary. Q95 strengthens the observed long-horizon failure pattern but is a nested, smaller subset of the same data, rather than independent replication.
+
+The size of the reversal is substantial in the recorded 24-hour comparison. HistGB reduces overall MAE by approximately 11.1\% relative to persistence, but its Q90 MAE is approximately 33.0\% higher. LSTM has a similar aggregate advantage and a roughly 35.0\% higher Q90 MAE. These percentages are descriptions of saved scores. They do not establish which model would optimize a policy-weighted cost, because no cost for false alarms or missed severe events was specified before evaluation.
+
+\subsection{Pointwise exceedance classification}
+\input{tables/pointwise}
+
+Table~\ref{tab:pointwise} evaluates the predicted exceedance decision directly. Recall identifies how many observed severe hours are detected, while precision identifies how often predicted severe hours are correct. A model can obtain apparently cautious precision by issuing few exceedances, at the cost of missing much of the observed event. For that reason the two quantities and their harmonic mean are reported together. Neither an overall MAE nor a conditioned MAE alone describes this tradeoff.
+
+The hour-level and episode-level analyses also have different denominators. Many correctly predicted hours in one long episode can raise hour-level recall without detecting additional onsets. Conversely, a single prediction in a three-hour tolerance margin can produce an episode hit while most of the episode's severe hours remain missed. This distinction is especially relevant to a smoothed forecast that captures the general elevated period but remains below the threshold during its largest observations. The classification analysis uses the saved point outputs and fixed training threshold; no additional decision threshold was optimized on Test.
+
+\subsection{Episode detection, peaks and advance warnings}
+\input{tables/episodes}
+The episode grid contains 78 Q90 and 39 Q95 observed episodes. These counts refer to the evaluation coverage after window and target filtering, not every episode in the raw year. At six hours, Chronos-2 has the highest Q90 CSI, 0.476, from 50 hits, 28 misses and 27 false alarms. Persistence gives 0.425. At 24 hours, persistence leads at 0.237, while LSTM falls to 0.037, with three hits and 75 misses. This agrees with the conditional-error evidence that long-horizon high-concentration forecasts are difficult.
+
+
+
+Figure~\ref{fig:peak_case} shows six-hour forecasts around the largest observed target in the saved evaluation coverage, 671 $\mu$g/m$^3$ at 04:00 on 16 January 2014. The window is selected by the observed maximum, not by a model's relative advantage. It illustrates the behavior of forecasts near one severe peak; the aggregate tables, rather than this selected case, support the model comparison.
+
+Detection within a tolerance window must not be interpreted as an advance warning. Across all Q90 episodes, persistence has mean warning lead 6.92 hours, but only 0.03 hours for the 38 episodes preceded by at least 24 quiet hours. Chronos-2 falls from 6.18 to 0.89 hours on the same isolated subset. These post-hoc summaries use all four horizons and include zero for episodes without advance warning. They suggest that much apparent lead time comes from clustered pollution episodes, rather than dependable prediction of an isolated onset. The results do not establish an operational alarm system.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/peak_case.png}
+\caption{Six-hour forecasts around the largest observed target in saved evaluation coverage: 671 \unit\ at 04:00 on 16 January 2014. The plotted window is selected by the observed maximum and is illustrative.}
+\label{fig:peak_case}
+\end{figure*}
+\input{tables/lead}
+
+Peak summaries in Table~\ref{tab:episodes} help distinguish threshold detection from concentration fidelity. Even an episode counted as a hit can have a negative peak bias or a displaced maximum. The timing MAE summarizes the absolute displacement, not the time between forecast issuance and onset. Table~\ref{tab:lead} supplies that separate lead-time quantity. Its drop on isolated episodes indicates that a forecast can carry over an already elevated recent level and appear early for a nearby new run. This interpretation follows the observed clustering pattern; it is not an attribution experiment on internal model representations.
+
+The selected peak case shows only forecasts with saved target coverage. Gaps remain gaps in the plotted series rather than being connected through imputation. The case excludes the daily seasonal baseline to keep the curves readable, but every aggregate table retains all six models. Its purpose is to make the concentration and timing behavior visible around one severe peak. The choice by observed maximum is disclosed because a case chosen after seeing the outcome cannot establish typical behavior or a reliable worst-case bound.
+
+\subsection{What the comparison establishes}
+The main finding is a dependence on the evaluation objective. Models trained on the Beijing series reduce aggregate error at longer horizons, while the same models underpredict high observed concentrations more strongly. Foundation models offer useful forecasts without local fitting, but their relative benefit is limited and horizon-specific. In 2014, Chronos-2 gives competitive six- and 12-hour high-concentration results; TimesFM does not dominate either persistence or the trained alternatives. These findings concern the particular checkpoints, context length and point outputs used here.
+
+The comparison also demonstrates the importance of a common information boundary. A tree using extra weather fields, an LSTM using a different set of missing-value windows, and a foundation model using only PM2.5 would answer a different question. Here, all methods receive the same observed sequence, although they transform it differently. Reconstruction of the supplied feature table strengthens traceability, but the unused derived columns cannot be counted as inputs to the reported models.
+
+\subsection{Transfer to 12 Beijing stations in 2015--2016}
+We applied all six frozen models to the two complete calendar years after the source evaluation in the UCI Beijing Multi-Site Air Quality dataset \cite{uci501}. Each station-year formed a separate partition: a valid forecast required 72 consecutive observed hourly PM2.5 values and an observed target at the specified horizon. No window crossed a station or year boundary. We retained the source checkpoints, scaling, horizons and thresholds without fitting or selecting on the external data. A batching change for TimesFM was checked against the original 2013 validation outputs before its external run. Each model scored the same 514,489 station--origin--horizon pairs across all four horizons. We pooled both years within each station, computed its MAE, then averaged the 12 station MAEs equally.
+
+\begin{table}[!t]\centering\small
+\caption{External 24-hour MAE (\unit{}), averaged equally across 12 stations. Q90 and Q95 select observed targets above the fixed source thresholds of 218 and 274 \unit{}, respectively. Lower is better.}\label{tab:external}
+\begin{tabular}{lrrr}\toprule
+Model & Overall & Q90 & Q95 \\ \midrule
+Persistence & 55.38 & 131.30 & 163.77 \\
+Seasonal naive & 55.38 & 131.30 & 163.77 \\
+HistGB & 54.63 & 175.42 & 227.48 \\
+LSTM & 53.64 & 171.72 & 222.72 \\
+TimesFM 2.5 & 54.45 & 157.97 & 194.15 \\
+Chronos-2 & 55.18 & 147.26 & 183.27 \\
+\bottomrule\end{tabular}\end{table}
+
+Table~\ref{tab:external} shows which findings transfer. The LSTM had the lowest overall 24-hour MAE (53.64); on Q90 hours its MAE rose to 171.72, compared with 131.30 for persistence. Relative to persistence, the LSTM reduced overall error but increased Q90 error at 11 of 12 stations; the tree did so at 9 of 12. Using Q95 gave the same respective counts. The tree's overall gain shrank from 11.1\% in 2014 to 1.35\% across the external stations. Seasonal naive and persistence coincide at 24 hours by construction.
+
+The intermediate-horizon ranking changed. Chronos-2 led Q90 MAE at 6 and 12 hours on the original series. On the external station average, persistence led both Q90 and Q95 at those horizons, while Chronos-2 achieved the lowest six-hour overall MAE. The aggregate-versus-severe trade-off thus transferred more consistently than the identity of the best model.
+
+\subsection{Coverage, replication and evaluation-history limitations}
+The first limitation is coverage. Requiring complete historical windows excludes many possible origins near missing observations. At one hour, 6,747 valid targets represent about 77.0\% of the 8,760 test-year hours. The scored Q90 subset contains 627 hours, compared with 883 exceedance hours in the full raw 2014 record. Complete-case results therefore need not describe periods surrounding missing data. Missingness could be related to conditions of interest; this project does not test that mechanism.
+
+Second, both datasets cover Beijing. The 12 external stations share regional pollution episodes, and complete-window coverage ranges from 46.0\% to 76.8\% across station--year--horizon groups. Station counts describe regional consistency; they are not independent replications or evidence of transfer to other cities. The original weather and PM2.5 measurements also come from different locations \cite{uci}. Excluding weather makes the comparison clear, but sacrifices information that could be useful under a realistic availability policy. The outcome is concentration prediction, not health-risk prediction or a city-wide warning assessment.
+
+Third, the trained neural model uses one seed and a small candidate set. Overlapping windows and clustered pollution episodes produce dependent errors. We therefore do not claim statistical significance for small differences, such as Chronos-2's six-hour Q90 improvement. Episode matching allows a three-hour tolerance and no one-to-one assignment; its CSI cannot be treated as a universal event-detection benchmark. The isolated-episode analysis is exploratory and does not tune model settings.
+
+Finally, the evaluation history weakens independent-test interpretation. Prior descriptive inspection and a test run before the LSTM correction cannot be undone by the current freeze or preprocessing audit. Foundation-model pretraining overlap with this public dataset is also unverified. A local zero-shot interface guarantees no project-specific parameter fitting, not proven absence of the target data from pretraining. These limitations should accompany any comparison with claims from broader benchmarks \cite{timesfm,chronos,chronos2,moirai,oos}.
+
+The chronological access restrictions are enforced by project code rather than operating-system permissions. The current freeze documents the amended evaluation; it does not restore an untouched-test interpretation.
+
+\subsection{Dataset access, implementation and reproducibility}
+The dataset is available from the UCI Beijing PM2.5 page \cite{uci}, with DOI 10.24432/C5JS49 and a CC BY 4.0 license. The complete source file's SHA-256 begins 4127f868775e31b3; the configuration records the full value. The supplied 38-column table and its reconstruction are retained separately from the model's formal input. The preprocessing audit verifies table reconstruction, all stored partitions, all 12 groups of contexts, and saved LSTM scaling parameters without training or re-evaluating a model.
+
+The implementation is provided in the accompanying project archive. It is organized as src/data for splitting and sample construction, src/models for the six methods, and src/evaluation for the common request interface and metrics. experiments contains development runners, the configuration and the freeze record. \path{scripts/reconstruct_preprocessing.py} supplies the reconstruction and equivalence audit. \path{docs/PREPROCESSING_RECONSTRUCTION.md} explains the complete preprocessing path. These paths are relative to the submitted project root; its README describes the entry points and environment.
+
+The numerical source is results/final/20261110T155715Z. Its manifest records hashes for predictions, metrics and episode outputs, and those files were hash-verified before preparing this report. The figures and tables are regenerated from these saved files. The implementation uses Python and PyTorch for LSTM, scikit-learn for the tree \cite{sklearn}, and official foundation-model interfaces. The recorded GPU environment includes an RTX 5070, PyTorch 2.15.0+cu132, timesfm 3.0.2 and chronos-forecasting 2.3.2. These are recorded local software versions, not a claim that the TimesFM model is version 3.0.2. Source, split and checkpoint integrity are checked before final evaluation; the completed final run is not repeated as part of report generation.
+
+
+The public dataset link is \url{https://archive.ics.uci.edu/dataset/381/beijing+pm2+5+data}. The accompanying implementation is described by relative paths from the project root. The external dataset is available at \url{https://doi.org/10.24432/C5RK5G}. Code in \path{scripts/external_evaluation/} verifies the saved external predictions and station averages; \path{docs/EXTERNAL_EVALUATION.md} describes the frozen protocol. Implementation URL: [team to supply an instructor-accessible link].
+
+The reconstruction audit tests consistency of available files; it cannot recover deleted training code or prove the provenance of every decision made before the current project state. Likewise, matching hashes establish artifact identity and help reproduce the saved tables, but they do not make the earlier test exposure disappear. Reproducibility and independent evaluation are separate properties, and both should be stated with their respective evidence.
+
+% (f) Future work and conclusion
+\section{Future work and conclusion}
+\subsection{Future work}
+A next test would freeze the protocol for a monitoring network outside Beijing and compare results across seasons and pollution regimes. Repeated seeds and block-based uncertainty estimates would help assess ranking stability. Missing-value methods could be compared under the same forecast-origin policy, with every imputation restricted to available history. Meteorological extensions should distinguish observed past weather from weather forecasts available at issuance time.
+
+The high-concentration errors motivate testing weighted or quantile objectives, calibrated exceedance probabilities and explicit onset-oriented losses. Such changes should be selected on development data and assessed on fresh evaluation data. Longer contexts and foundation-model adaptation are further extensions, but this report's results do not show that they would improve extreme-period reliability. The next experiments should separate that hypothesis from the already observed ranking reversal.
+
+\subsection{Conclusion}
+Using a common 72-hour history and four horizons, this project compares six forecasting methods on Beijing PM2.5. The trained tree and LSTM produce the strongest aggregate results at longer horizons, but their advantage does not carry over to high-concentration hours. Across the 12 external stations, the 24-hour reversal recurs for the LSTM at 11 stations and the tree at nine. Persistence overtakes Chronos-2 on severe hours at both intermediate horizons. No method consistently leads across overall errors, conditional errors and episode scores.
+
+The practical lesson is to state the target of evaluation explicitly. A model chosen for low overall MAE can still underestimate severe concentrations. Conditional bias, threshold classification and carefully interpreted episode analysis provide information that an overall score misses. The conclusions remain descriptive because of incomplete coverage, limited replication, uncertain pretraining overlap and the documented evaluation history.
+
+% (g) References -- intentionally before team contributions.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+% (h) Contribution of each team member
+\section{Contribution of each team member}
+Group 21
+\par\medskip
+\noindent
+\begin{minipage}{\columnwidth}
+\small
+\begin{tabular}{p{.25\columnwidth}p{.19\columnwidth}p{.40\columnwidth}}
+\toprule
+Member name & Student ID & Actual contribution\\
+\midrule
+\rule{0pt}{18pt} Yongzheng Piao & & \\\cmidrule(lr){1-3}
+\rule{0pt}{18pt} Junwei Zhang & & \\\cmidrule(lr){1-3}
+\rule{0pt}{18pt} Zhuoru Yang & & \\\cmidrule(lr){1-3}
+\rule{0pt}{18pt} Kangzhe Huang & & \\\cmidrule(lr){1-3}
+\rule{0pt}{18pt} Rui Yu & & \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{document}

@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Wanshouxigong",
+  "year": 2016,
+  "requests": 23457,
+  "scored_rows": 23162,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8588,
+  "sha256": "d5d6081a739aaebb56cf5cb47cdd2f2ee33e790817972a22c29662e14a75579c",
+  "seconds": 0.647
+}

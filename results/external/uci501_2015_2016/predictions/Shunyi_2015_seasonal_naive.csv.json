@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Shunyi",
+  "year": 2015,
+  "requests": 19221,
+  "scored_rows": 19012,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8636,
+  "sha256": "d5fe75bd7b4db0a867324491137f95e23b7765f06078b1e8384720e39ee38718",
+  "seconds": 0.592
+}

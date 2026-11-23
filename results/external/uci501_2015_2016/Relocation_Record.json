@@ -1,0 +1,27 @@
+{
+  "reason": "External-data ingestion and result tooling belong under scripts, outside the original 2014 experiment access-layer scanner. Original scanner and every original frozen source remain byte-identical. Exact executed external source is retained under source_snapshot.",
+  "changes": "Import namespace and frozen-source resolution only; no model, sample, prediction, score or aggregation changes.",
+  "current_sha256": {
+    "scripts/external_evaluation/check_runtime_batching.py": "ca9015b6e807ac794ad2d5c3c8c190f3c82dc6588455b44661c3aa59b6147485",
+    "scripts/external_evaluation/common.py": "8efd9cebcc577e7774c4ac826653a6357176a2973b7d9e5a35f22a21f3c1baa3",
+    "scripts/external_evaluation/prepare.py": "eebc4e84c5f9371b6ace410fae6fd0d2ec88bca6726d7a1ee5638ca0e325955b",
+    "scripts/external_evaluation/run.py": "aebd1215ccc1b253babc5341e28e82b600d455697401cf03c227262259929b9c",
+    "scripts/external_evaluation/runtime_batching.py": "225910a7c852362048f1d664cf69a27d11785f08f198208e3066e1c0f8f660ae",
+    "scripts/external_evaluation/run_batched.py": "6b99f72ddb7632223d753f41d7ba393e34a900ef0f9d897f02cc54a947e5a9b1",
+    "scripts/external_evaluation/summarize_external.py": "d4d4c36e369669968a32233dc693cd3b012f866623e597e44cd79cb1ad31e2e0",
+    "scripts/external_evaluation/test_external.py": "63e0a23ddd9a3d92c261ee522feb2415533bcfc840341fc1ced860bd3c6430ee",
+    "scripts/external_evaluation/verify_saved.py": "f85e12087386e2615d238a0d8ddb00aa6162cfcae1499253948ea95bb436234a"
+  },
+  "archived_sha256": {
+    "source_snapshot/experiments/external_evaluation/check_runtime_batching.py": "77647c7eb01580c72f6fbccf7dafbada8e18e57e2fbb93853cb030d337f0d580",
+    "source_snapshot/experiments/external_evaluation/common.py": "110a776033ce0e9432361caf96cf8e006e070fe292058c173361afa5233391a9",
+    "source_snapshot/experiments/external_evaluation/prepare.py": "ae736d51ae5b132f7a029bc94c6d10b2de14b72bf7a8ed2bded043f6803ac856",
+    "source_snapshot/experiments/external_evaluation/protocol.json": "87ad00b0cba6cf27a048260498f21006c5dc514e1920c33336b346e73dc6267a",
+    "source_snapshot/experiments/external_evaluation/run.py": "73e5d1e854ff36600cf9bcbf3bff1fd39143611597aa7dcf09605d1a11eb218d",
+    "source_snapshot/experiments/external_evaluation/runtime_batching.py": "713c6b99ec9e1a103baf2b9d17aa90e17edae25402066de96894863de0844f8f",
+    "source_snapshot/experiments/external_evaluation/run_batched.py": "313b8bdf741b94ad80a7873a835dba20a4a56530201b1e0c1f74c840fb0d06b0",
+    "source_snapshot/experiments/external_evaluation/summarize_external.py": "4fc5fe896bc2e805006b57533e94ef6aee535bf71eab41a443e2741485e62428",
+    "source_snapshot/experiments/external_evaluation/test_external.py": "ea144294c3518d0a69e2a9bc9edbe55776b74fbe56067889b442b62a82dcecc4",
+    "source_snapshot/experiments/external_evaluation/verify_saved.py": "fd0381d8d0c1176a454a7b7b4c3d9a64d9512c47fb2321e16fe966c582771ccf"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Dongsi",
+  "year": 2015,
+  "requests": 22865,
+  "scored_rows": 22645,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8633,
+  "sha256": "95cb02f2e2c1e4476b90e88c72fdd693e5303472e36fa8934a8700e2932328a0",
+  "seconds": 0.797
+}

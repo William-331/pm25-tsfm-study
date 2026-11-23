@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Dingling",
+  "year": 2016,
+  "requests": 18637,
+  "scored_rows": 18311,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8478,
+  "sha256": "b1184706ccf59df5a3e4c66384cbbb706ed967628964d8ba540be9a9fa81cb7d",
+  "seconds": 0.626
+}

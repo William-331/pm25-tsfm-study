@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Changping",
+  "year": 2015,
+  "requests": 20972,
+  "scored_rows": 20610,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8428,
+  "sha256": "3da9d6420e226d772599b8642031303bf83cb94f0d0a6565d30abedd289277b1",
+  "seconds": 0.79
+}

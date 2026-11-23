@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Huairou",
+  "year": 2015,
+  "requests": 20358,
+  "scored_rows": 20058,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8601,
+  "sha256": "9cfe228584b26c75c9306deff6da01cc72835b1d034ca0c04f99a5930f9205f8",
+  "seconds": 4.739
+}

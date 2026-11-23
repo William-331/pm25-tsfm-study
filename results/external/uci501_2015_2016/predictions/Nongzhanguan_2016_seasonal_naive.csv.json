@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Nongzhanguan",
+  "year": 2016,
+  "requests": 24364,
+  "scored_rows": 24165,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8663,
+  "sha256": "7d61e45c8a628f87501a916ebd2f2ad8dbfa0f4bb677ccef0d4f577cb3370783",
+  "seconds": 0.655
+}

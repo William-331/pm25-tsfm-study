@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Dongsi",
+  "year": 2015,
+  "requests": 22865,
+  "scored_rows": 22645,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8633,
+  "sha256": "e252252e7e071a8497bdb169d8a68b7ab23d1be2d81a333316f3ee51feff33e4",
+  "seconds": 13.524
+}

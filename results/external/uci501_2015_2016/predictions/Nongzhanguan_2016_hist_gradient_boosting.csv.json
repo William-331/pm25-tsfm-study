@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Nongzhanguan",
+  "year": 2016,
+  "requests": 24364,
+  "scored_rows": 24165,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8663,
+  "sha256": "a6632072b61e247406adac708f6276ad21393ce1841b52ef607addef916a490e",
+  "seconds": 0.713
+}

@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Tiantan",
+  "year": 2016,
+  "requests": 23873,
+  "scored_rows": 23625,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8658,
+  "sha256": "a3cd51f240f520eb14ca98b6619e9d224f55b333ca1df34662333d0d2c362aab",
+  "seconds": 0.604
+}

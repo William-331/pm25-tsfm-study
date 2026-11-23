@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Tiantan",
+  "year": 2016,
+  "requests": 23873,
+  "scored_rows": 23625,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8658,
+  "sha256": "6f6bf6b56e96f7c410d274cdc918dc890adf4fb5f4ba0ce72f9c4f3da87455b5",
+  "seconds": 0.571
+}

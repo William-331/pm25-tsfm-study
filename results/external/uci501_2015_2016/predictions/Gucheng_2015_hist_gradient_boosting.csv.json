@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Gucheng",
+  "year": 2015,
+  "requests": 21867,
+  "scored_rows": 21650,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8594,
+  "sha256": "e6b877dbb8988b6b6af7f296d4ca05b4e226b2d8c3436fb9a31fb51a16b5a455",
+  "seconds": 0.592
+}

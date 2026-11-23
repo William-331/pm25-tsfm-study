@@ -1,0 +1,171 @@
+{
+  "models": 6,
+  "stations": 12,
+  "years": [
+    2015,
+    2016
+  ],
+  "prediction_files": 144,
+  "scored_pairs_per_model": 514489,
+  "total_saved_predictions": 3086934,
+  "all_models_same_scored_pairs": true,
+  "expected_raw_station_hours": 210528,
+  "coverage_range": {
+    "min": 0.46015482695810567,
+    "max": 0.7681506849315068
+  },
+  "h24_macro": [
+    {
+      "model": "chronos_2",
+      "scope": "Q90",
+      "mae": 147.2637787987471,
+      "rmse": 177.87821059746003,
+      "bias": -130.40804528603863
+    },
+    {
+      "model": "chronos_2",
+      "scope": "Q95",
+      "mae": 183.26736513475615,
+      "rmse": 216.6374295032026,
+      "bias": -169.63386634003913
+    },
+    {
+      "model": "chronos_2",
+      "scope": "overall",
+      "mae": 55.175270500579586,
+      "rmse": 85.19635753629105,
+      "bias": 0.5102126809511647
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "scope": "Q90",
+      "mae": 175.4240807482818,
+      "rmse": 199.43940729618896,
+      "bias": -173.4755033445499
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "scope": "Q95",
+      "mae": 227.48484957626022,
+      "rmse": 249.289014341125,
+      "bias": -226.529858990746
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "scope": "overall",
+      "mae": 54.63049054983686,
+      "rmse": 75.68471808129716,
+      "bias": 11.973870378110627
+    },
+    {
+      "model": "lstm_mse",
+      "scope": "Q90",
+      "mae": 171.7232428201775,
+      "rmse": 191.86956360701734,
+      "bias": -171.237271211538
+    },
+    {
+      "model": "lstm_mse",
+      "scope": "Q95",
+      "mae": 222.72071663569724,
+      "rmse": 239.89473228423026,
+      "bias": -222.21121423817146
+    },
+    {
+      "model": "lstm_mse",
+      "scope": "overall",
+      "mae": 53.63958758567572,
+      "rmse": 73.17902987343696,
+      "bias": 11.837846139568
+    },
+    {
+      "model": "persistence",
+      "scope": "Q90",
+      "mae": 131.29926773271907,
+      "rmse": 164.42157605870537,
+      "bias": -113.10442130424293
+    },
+    {
+      "model": "persistence",
+      "scope": "Q95",
+      "mae": 163.7741150300354,
+      "rmse": 200.43995031102386,
+      "bias": -147.69392498421368
+    },
+    {
+      "model": "persistence",
+      "scope": "overall",
+      "mae": 55.37768328031501,
+      "rmse": 86.39073469701925,
+      "bias": 1.37032894736783
+    },
+    {
+      "model": "seasonal_naive",
+      "scope": "Q90",
+      "mae": 131.29926773271907,
+      "rmse": 164.42157605870537,
+      "bias": -113.10442130424293
+    },
+    {
+      "model": "seasonal_naive",
+      "scope": "Q95",
+      "mae": 163.7741150300354,
+      "rmse": 200.43995031102386,
+      "bias": -147.69392498421368
+    },
+    {
+      "model": "seasonal_naive",
+      "scope": "overall",
+      "mae": 55.37768328031501,
+      "rmse": 86.39073469701925,
+      "bias": 1.37032894736783
+    },
+    {
+      "model": "timesfm_2p5",
+      "scope": "Q90",
+      "mae": 157.96994813554173,
+      "rmse": 182.95673807378535,
+      "bias": -152.07922006581023
+    },
+    {
+      "model": "timesfm_2p5",
+      "scope": "Q95",
+      "mae": 194.14649792068863,
+      "rmse": 219.7985927688011,
+      "bias": -190.35513398841434
+    },
+    {
+      "model": "timesfm_2p5",
+      "scope": "overall",
+      "mae": 54.44858876113984,
+      "rmse": 81.09929482508927,
+      "bias": -7.392416297284298
+    }
+  ],
+  "h24_reversal_counts": {
+    "chronos_2": {
+      "reversal_Q90": 8,
+      "reversal_Q95": 8
+    },
+    "hist_gradient_boosting": {
+      "reversal_Q90": 9,
+      "reversal_Q95": 9
+    },
+    "lstm_mse": {
+      "reversal_Q90": 11,
+      "reversal_Q95": 11
+    },
+    "persistence": {
+      "reversal_Q90": 0,
+      "reversal_Q95": 0
+    },
+    "seasonal_naive": {
+      "reversal_Q90": 0,
+      "reversal_Q95": 0
+    },
+    "timesfm_2p5": {
+      "reversal_Q90": 11,
+      "reversal_Q95": 11
+    }
+  }
+}

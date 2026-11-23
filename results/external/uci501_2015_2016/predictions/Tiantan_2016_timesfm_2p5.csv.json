@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Tiantan",
+  "year": 2016,
+  "requests": 23873,
+  "scored_rows": 23625,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8658,
+  "sha256": "5696501483d2dfadbf6530198cefcadeb1629c396cf612f57508d492af09d755",
+  "seconds": 14.02
+}

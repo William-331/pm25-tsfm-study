@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Guanyuan",
+  "year": 2016,
+  "requests": 23876,
+  "scored_rows": 23599,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8644,
+  "sha256": "3c30fbe43cb4bef6d0bbc10aa3bee1b7c5c3fb98f0abd8926c3089d198ac2840",
+  "seconds": 0.498
+}

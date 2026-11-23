@@ -1,0 +1,20 @@
+\begin{table*}[!t]
+\centering
+\caption{Q90 episode detection and peak errors.}
+\label{tab:episodes}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & CSI$_6$ & Peak bias$_6$ & Timing MAE$_6$ & CSI$_{24}$ & Peak bias$_{24}$ & Timing MAE$_{24}$ \\
+\midrule
+Persistence & 0.425 & -32.55 & 3.95 & 0.237 & -97.27 & 4.12 \\
+Seasonal naive & 0.237 & -96.80 & 4.09 & 0.237 & -97.27 & 4.12 \\
+HistGB & 0.287 & -93.60 & 4.32 & 0.141 & -147.51 & 3.82 \\
+LSTM & 0.315 & -85.01 & 3.68 & 0.037 & -162.80 & 4.05 \\
+TimesFM 2.5 & 0.398 & -45.58 & 3.81 & 0.130 & -149.39 & 3.96 \\
+Chronos-2 & 0.476 & -30.29 & 4.31 & 0.200 & -112.20 & 4.26 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{\textwidth}\footnotesize Peak bias is in \unit; timing MAE is in hours. Matching tolerance is $\pm3$ hours. Peak summaries exclude windows without a finite prediction; CSI uses the common 78 observed episodes.\end{minipage}
+\end{table*}

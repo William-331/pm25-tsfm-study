@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Shunyi",
+  "year": 2015,
+  "requests": 19221,
+  "scored_rows": 19012,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8636,
+  "sha256": "f7658b33c5d1c757d5f8799806b1338d6c78d5bbf81394c864e78cf3bfa3c55d",
+  "seconds": 0.577
+}

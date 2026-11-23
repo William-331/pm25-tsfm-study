@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Changping",
+  "year": 2016,
+  "requests": 20617,
+  "scored_rows": 20377,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8670,
+  "sha256": "33c3a48bc88c887942a327de25e8300d581248600293c5e4b2223fc7744452ae",
+  "seconds": 12.155
+}

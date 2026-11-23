@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Dingling",
+  "year": 2016,
+  "requests": 18637,
+  "scored_rows": 18311,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8478,
+  "sha256": "8ebb7c391e6422938ebb335ff59e016803f073de1b6c07d4628e3c23a08046f4",
+  "seconds": 0.561
+}

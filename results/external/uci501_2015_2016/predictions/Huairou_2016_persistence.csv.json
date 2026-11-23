@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Huairou",
+  "year": 2016,
+  "requests": 21069,
+  "scored_rows": 20888,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8628,
+  "sha256": "c57fcdd718fb2aa275d4cb79828534f97e78516189051dcfc60ca21356dc442c",
+  "seconds": 0.471
+}

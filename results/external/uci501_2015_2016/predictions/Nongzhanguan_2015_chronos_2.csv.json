@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Nongzhanguan",
+  "year": 2015,
+  "requests": 21149,
+  "scored_rows": 20850,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8506,
+  "sha256": "f00cd9b5e5122b1a2841806c385ea62c3969f93bdecff60f3f785661aac6aabe",
+  "seconds": 5.096
+}

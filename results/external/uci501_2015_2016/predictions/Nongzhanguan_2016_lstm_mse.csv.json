@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Nongzhanguan",
+  "year": 2016,
+  "requests": 24364,
+  "scored_rows": 24165,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8663,
+  "sha256": "d85e6851515984b7a76f8e760f7a272c7dccf2a15580ed047be698e25e19d76b",
+  "seconds": 0.612
+}

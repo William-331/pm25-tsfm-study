@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Dingling",
+  "year": 2016,
+  "requests": 18637,
+  "scored_rows": 18311,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8478,
+  "sha256": "f0ba56466983eb97b165e15fc9baf7016120ae21660b8e1a9a3331d67994cd4c",
+  "seconds": 11.009
+}

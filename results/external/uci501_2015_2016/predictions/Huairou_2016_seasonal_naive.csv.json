@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Huairou",
+  "year": 2016,
+  "requests": 21069,
+  "scored_rows": 20888,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8628,
+  "sha256": "1d1fec14bf8014e5df1597553766fdc08846b87ccbf6d0dc5398482f4df659c7",
+  "seconds": 0.502
+}

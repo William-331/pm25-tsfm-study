@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Tiantan",
+  "year": 2015,
+  "requests": 20806,
+  "scored_rows": 20535,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8606,
+  "sha256": "e468fdf2b38e61d2f0e6eb58a31264eed1e078e28ac6f1934c2ffcfa621166ac",
+  "seconds": 0.627
+}

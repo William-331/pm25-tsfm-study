@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Wanliu",
+  "year": 2015,
+  "requests": 22808,
+  "scored_rows": 22521,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8613,
+  "sha256": "28b73cc506f4bc198617bc95a2aa8e8e8fc7d1a61a1405846f0d7534e69977d8",
+  "seconds": 0.654
+}

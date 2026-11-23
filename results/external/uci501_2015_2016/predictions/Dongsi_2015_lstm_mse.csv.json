@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Dongsi",
+  "year": 2015,
+  "requests": 22865,
+  "scored_rows": 22645,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8633,
+  "sha256": "58f8cdee98e2222b02e8127e31bd976dbb4f30be9b50c02bbcad78ecdffba5f8",
+  "seconds": 0.567
+}

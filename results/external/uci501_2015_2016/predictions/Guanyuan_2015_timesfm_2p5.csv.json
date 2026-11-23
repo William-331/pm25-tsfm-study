@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Guanyuan",
+  "year": 2015,
+  "requests": 22780,
+  "scored_rows": 22552,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8643,
+  "sha256": "be427ebc85783fcc03518c41ae56593035e08ce73402519607ce5da412c6e07f",
+  "seconds": 13.953
+}

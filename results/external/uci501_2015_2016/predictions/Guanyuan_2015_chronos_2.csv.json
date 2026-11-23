@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Guanyuan",
+  "year": 2015,
+  "requests": 22780,
+  "scored_rows": 22552,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8643,
+  "sha256": "042476fedddd743b84dc0d13ea68916d4385173f4e4ae46b159ceb65b664b97f",
+  "seconds": 5.296
+}

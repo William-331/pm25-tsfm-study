@@ -1,0 +1,205 @@
+{
+  "frozen_at_utc": "2026-11-22T16:51:10.950748+00:00",
+  "protocol": {
+    "study": "UCI 501 frozen-model external evaluation",
+    "decision_date_local": "2026-11-23",
+    "dataset_id": 501,
+    "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+    "download_url": "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
+    "years": [
+      2015,
+      2016
+    ],
+    "stations": "all 12 stations, without outcome-based selection",
+    "context_length_hours": 72,
+    "forecast_horizons_hours": [
+      1,
+      6,
+      12,
+      24
+    ],
+    "thresholds": {
+      "Q90": 218.0,
+      "Q95": 274.0
+    },
+    "threshold_source": "Original UCI 381 training years 2010-2012; no external refitting",
+    "models": [
+      "persistence",
+      "seasonal_naive",
+      "hist_gradient_boosting",
+      "lstm_mse",
+      "timesfm_2p5",
+      "chronos_2"
+    ],
+    "original_freeze": "experiments/final_evaluation/freeze_record.json",
+    "fit_policy": "No training, fine-tuning, model selection or scaler refitting on UCI 501",
+    "input_policy": "Each station independently; PM2.5 only; current hour and preceding 71 hours",
+    "window_boundaries": "Each calendar year is a separate partition; no windows across stations or years",
+    "missing_context_policy": "Exclude windows containing any nonfinite context; no filling or clipping",
+    "missing_target_policy": "Predict without target availability, then exclude missing targets from scores",
+    "event_rule": {
+      "max_gap_hours": 0,
+      "match_tolerance_hours": 3,
+      "isolated_quiet_hours": 24
+    },
+    "primary_aggregation": "Compute scores for each station over both years, then take equal-weight mean across 12 stations; retain station counts",
+    "secondary_aggregation": "Report all station-year scores and equal-weight station means for each year",
+    "primary_question": "At 24 hours, does a model beat persistence on overall MAE but lose on Q90 MAE? Count stations and station-years satisfying both inequalities",
+    "secondary_questions": [
+      "Compare model rankings at all four horizons and Q95",
+      "Compare foundation models with frozen source-trained models",
+      "Describe episode detection and advance warning at fixed source thresholds"
+    ],
+    "inference": {
+      "device_tsfm": "cuda",
+      "torch_cpu_threads": 4,
+      "origin_batch_size": 256,
+      "adapters": "Original frozen adapters, all four horizon calls retained"
+    },
+    "interpretation": "Regional station-and-period transfer; stations share pollution events and are not independent replications; foundation-model pretraining overlap unknown"
+  },
+  "stations": {
+    "Aotizhongxin": "data/external/uci501/PRSA_Data_Aotizhongxin_20130301-20170228.csv",
+    "Changping": "data/external/uci501/PRSA_Data_Changping_20130301-20170228.csv",
+    "Dingling": "data/external/uci501/PRSA_Data_Dingling_20130301-20170228.csv",
+    "Dongsi": "data/external/uci501/PRSA_Data_Dongsi_20130301-20170228.csv",
+    "Guanyuan": "data/external/uci501/PRSA_Data_Guanyuan_20130301-20170228.csv",
+    "Gucheng": "data/external/uci501/PRSA_Data_Gucheng_20130301-20170228.csv",
+    "Huairou": "data/external/uci501/PRSA_Data_Huairou_20130301-20170228.csv",
+    "Nongzhanguan": "data/external/uci501/PRSA_Data_Nongzhanguan_20130301-20170228.csv",
+    "Shunyi": "data/external/uci501/PRSA_Data_Shunyi_20130301-20170228.csv",
+    "Tiantan": "data/external/uci501/PRSA_Data_Tiantan_20130301-20170228.csv",
+    "Wanliu": "data/external/uci501/PRSA_Data_Wanliu_20130301-20170228.csv",
+    "Wanshouxigong": "data/external/uci501/PRSA_Data_Wanshouxigong_20130301-20170228.csv"
+  },
+  "models": [
+    {
+      "id": "hist_gradient_boosting",
+      "run_id": "20261110T033132Z_a489ec4b",
+      "kind": "joblib",
+      "class": "20261110T033132Z_a489ec4b",
+      "point_statistic": "model_point",
+      "checkpoint": {
+        "path": "results/development/20261110T033132Z_a489ec4b/checkpoints/hist_gradient_boosting.joblib",
+        "sha256": "46b5d48c4cf8da345d17275f3661ac286808b0a8756f5739ef57ea52cfbf372d"
+      }
+    },
+    {
+      "id": "lstm_mse",
+      "run_id": "20261110T155343Z_148b19a0",
+      "kind": "joblib",
+      "class": "lstm_mse",
+      "point_statistic": "model_point",
+      "checkpoint": {
+        "path": "results/development/20261110T155343Z_148b19a0/checkpoints/lstm_mse.joblib",
+        "sha256": "53ef779d5fda18da94133ea7d3218c5635c868a2101e3817c8caf60045936c79"
+      }
+    },
+    {
+      "id": "timesfm_2p5",
+      "run_id": "20261110T112553Z_09d6633c",
+      "kind": "tsfm",
+      "class": "TimesFMForecaster",
+      "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+      "device": "cuda",
+      "horizons": [
+        1,
+        6,
+        12,
+        24
+      ],
+      "point_statistic": "model_point",
+      "model_dir": "pretrained_downloads_28fa52bdd1fe/timesfm",
+      "weights_sha256": "2f776efe6245e42b24bc4153ffdf61810140210e4bd3b01fb21f7aa779ab6ce8",
+      "config_sha256": "cd3315b760d5cc7e278d7afdf41b897031ced888fc6c115bd9b3ac0ea2c47408"
+    },
+    {
+      "id": "chronos_2",
+      "run_id": "20261110T112553Z_09d6633c",
+      "kind": "tsfm",
+      "class": "Chronos2Forecaster",
+      "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+      "device": "cuda",
+      "horizons": [
+        1,
+        6,
+        12,
+        24
+      ],
+      "point_statistic": "median",
+      "model_dir": "pretrained_downloads_28fa52bdd1fe/chronos2",
+      "weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+      "config_sha256": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031"
+    }
+  ],
+  "sha256": {
+    "src/data/audit_data.py": "cd9340cf020c2c6aa963704a585e0ffa16091ca29e51916bdfa1bc5477132c60",
+    "src/data/compare_raw_csv.py": "6ff138509ff6e2606d61330891061c40bcab56a19aa4e4740c92e3f797278c17",
+    "src/data/config.py": "32dbebbd8d3758155777ec356e1f40a81451dfeb88a89df29db521f374f8d546",
+    "src/data/data_access.py": "083b5346409fef725ad3845413879c099d80a520ee68be5d1622f8cc3a184233",
+    "src/data/sample_builder.py": "851793876c7d00dc1bba7a73684bec535d250d32a2ccf0bcd442cd5e43b43c66",
+    "src/data/split_data.py": "bda04ca2352152230e9b4c277624dfc3187de91b667283caf07096a63d90c94d",
+    "src/data/test_data_isolation.py": "589c1170c47a23bc030f0c7bd21ecf7288cc8a9d3acf32a3c20f56e8e911b0d0",
+    "src/data/test_sample_builder.py": "18760ac304e32341c0e386f563793b1358db664bf62fe1874cc111fb13ccc84b",
+    "src/evaluation/episode_metrics.py": "1da465d353e42217b4b6239091ab587660c2d98e99980e87f4bfd4bd268395a2",
+    "src/evaluation/event_metrics.py": "40791c7e3a88277b6b02cc5f308882d260c942059b38670c079a6b9f219f5ffb",
+    "src/evaluation/harness.py": "85e8d583f914906434aba6965505b766a0095ed3475f0c07b1280eb3c5e9f330",
+    "src/evaluation/metrics.py": "391e00ec382f7eb082b70e0a27695747f7c04555fe24a0c197a13e80f7fc8ffd",
+    "src/evaluation/stats_episodes.py": "23e2bfb9c23464ccc9f32f4a5f5c93440f12e601c95bdb04c48bedc9f53c23af",
+    "src/evaluation/summary.py": "5dfff34df508f27c650ca9a3af75f3e66d5f25bcf0af53b255e5f3e3c290e416",
+    "src/evaluation/test_episode_metrics.py": "3a1dbe7257b8d5f0606c9fd9114faeaa1b82c0f873e2a42e3b20b81225b65dcc",
+    "src/evaluation/test_event_metrics.py": "5be5212abf8d2c2d52289f4a5ac11616e7b5266462b6701114d128b18efa9977",
+    "src/evaluation/test_harness.py": "db27e91ca83d089ace29d424f15f9f5d77b1c1c604d152aaef7894d7c6af5d04",
+    "src/evaluation/test_metrics.py": "53a59dd7250426b6f41fa592db0212c3c5949131d74b94f56d799120c561790a",
+    "src/features/past_only.py": "cc52b355640ba84d8cc304b13052fbf485e178a9bd6587af456019fda74d84a0",
+    "src/features/test_past_only.py": "44447e2df529b0abadf9877e3caee2d3dc06534ae04a87b91443aa9033b59be3",
+    "src/models/baselines/naive.py": "a9d594451fcd2648c21cdb2cdaef5dbf1682aeb106934e94e1873e2baf926b29",
+    "src/models/checkpoint.py": "289bde8c471e7b1e942eef968748addf93a8e2a82c9d53486d23309d52d7f61f",
+    "src/models/trained/hist_gradient_boosting.py": "cfb613186ca3d0d1cc377286049b4ad9c3263740f83cf4a404d73c90aa88e5bf",
+    "src/models/trained/lstm.py": "cc2ee12372a20011f0c2b351b3cebd6310c94c20211eaf8a8c02b2620ee03aa4",
+    "src/models/tsfm/__init__.py": "e879c02e5d01c88ee27b738692381f4321c6998be4f14f3294a54a8903a08da5",
+    "src/models/tsfm/chronos2.py": "e051bf9d83fac35305dded2551b231f1fc9832bd4a5c0c42daebf33f2172acd5",
+    "src/models/tsfm/test_tsfm.py": "6c390fee3917395fe4138750300d62e5c5fe37f4066d790249e1558651bdd623",
+    "src/models/tsfm/timesfm.py": "fbd909b60d8545681195afe8f26f644ee6106ab40f3bff3e351761c33816db6d",
+    "experiments/baselines/run_naive_development.py": "91288fa211284fe297e03750bd57c56a2ddf3e7022016f0e5a6d5be6a0e1b99b",
+    "experiments/baselines/run_naive_events_development.py": "8a247c30dbe6928cb6049411df4630b5835383834945f8b2dd2968a95baea532",
+    "experiments/final_evaluation/freeze.py": "3363868b2f51df5f60696737ff911b10c1592bc776c65c58de734ed476a6245c",
+    "experiments/final_evaluation/run_final_evaluation.py": "46b9cd4f213ccd524d38affe5827535d6da718db493e41c7b748eb0ab0baa6d4",
+    "experiments/final_evaluation/test_freeze.py": "230d44091191698f73dacc79621cf35b0dee691f401759fa14e59661eaa64979",
+    "experiments/trained_models/run_lstm_development.py": "ddc8505a0cb697d8a5223970aef57881de099a49a63c387feb27a13cda6d94ea",
+    "experiments/trained_models/run_tree_development.py": "7ec2694875736a562309393a2116cc78758ac788a08bd9141b46354f52fa83de",
+    "experiments/trained_models/run_tsfm_development.py": "ca70ddb267b3b7bd58f8be1e51527139473e30adfb6496ef17594468f89478bd",
+    "experiments/trained_models/test_tree_pipeline.py": "c49e99c18d80d17fca4c13f0154b5e6137c96e2d5b188a6dce3b1d299e7f9865",
+    "results/development/20261110T033132Z_a489ec4b/checkpoints/hist_gradient_boosting.joblib": "46b5d48c4cf8da345d17275f3661ac286808b0a8756f5739ef57ea52cfbf372d",
+    "results/development/20261110T155343Z_148b19a0/checkpoints/lstm_mse.joblib": "53ef779d5fda18da94133ea7d3218c5635c868a2101e3817c8caf60045936c79",
+    "pretrained_downloads_28fa52bdd1fe/timesfm/model.safetensors": "2f776efe6245e42b24bc4153ffdf61810140210e4bd3b01fb21f7aa779ab6ce8",
+    "pretrained_downloads_28fa52bdd1fe/timesfm/config.json": "cd3315b760d5cc7e278d7afdf41b897031ced888fc6c115bd9b3ac0ea2c47408",
+    "pretrained_downloads_28fa52bdd1fe/chronos2/model.safetensors": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+    "pretrained_downloads_28fa52bdd1fe/chronos2/config.json": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+    "experiments/external_evaluation/common.py": "110a776033ce0e9432361caf96cf8e006e070fe292058c173361afa5233391a9",
+    "experiments/external_evaluation/prepare.py": "ae736d51ae5b132f7a029bc94c6d10b2de14b72bf7a8ed2bded043f6803ac856",
+    "experiments/external_evaluation/run.py": "73e5d1e854ff36600cf9bcbf3bff1fd39143611597aa7dcf09605d1a11eb218d",
+    "experiments/external_evaluation/summarize_external.py": "4fc5fe896bc2e805006b57533e94ef6aee535bf71eab41a443e2741485e62428",
+    "experiments/external_evaluation/test_external.py": "ea144294c3518d0a69e2a9bc9edbe55776b74fbe56067889b442b62a82dcecc4",
+    "experiments/external_evaluation/protocol.json": "87ad00b0cba6cf27a048260498f21006c5dc514e1920c33336b346e73dc6267a",
+    "data/external/uci501/uci501.zip": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+    "experiments/final_evaluation/freeze_record.json": "3d6077fdcdea54dd23701e39ad7821142417c6a14bdae01daa3f8ba74583049d",
+    "data/external/uci501/PRSA_Data_Aotizhongxin_20130301-20170228.csv": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+    "data/external/uci501/PRSA_Data_Changping_20130301-20170228.csv": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+    "data/external/uci501/PRSA_Data_Dingling_20130301-20170228.csv": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+    "data/external/uci501/PRSA_Data_Dongsi_20130301-20170228.csv": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+    "data/external/uci501/PRSA_Data_Guanyuan_20130301-20170228.csv": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+    "data/external/uci501/PRSA_Data_Gucheng_20130301-20170228.csv": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+    "data/external/uci501/PRSA_Data_Huairou_20130301-20170228.csv": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+    "data/external/uci501/PRSA_Data_Nongzhanguan_20130301-20170228.csv": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+    "data/external/uci501/PRSA_Data_Shunyi_20130301-20170228.csv": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+    "data/external/uci501/PRSA_Data_Tiantan_20130301-20170228.csv": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+    "data/external/uci501/PRSA_Data_Wanliu_20130301-20170228.csv": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+    "data/external/uci501/PRSA_Data_Wanshouxigong_20130301-20170228.csv": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0"
+  },
+  "status_at_freeze": "No external model predictions or scores computed",
+  "archive_selection": "12 PRSA_Data_*_20130301-20170228.csv files from nested PRSA2017 archive; outer data.csv/test.csv/JPG are not station inputs",
+  "software": {
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]"
+  }
+}

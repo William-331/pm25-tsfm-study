@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Aotizhongxin",
+  "year": 2016,
+  "requests": 21877,
+  "scored_rows": 21658,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8607,
+  "sha256": "2e7111ae94a6dfa23f9b5fb3bd7873bed74c65b4a334c448a27f1f901f16815a",
+  "seconds": 0.485
+}

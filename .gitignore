@@ -5,7 +5,12 @@ venv/
 env/
 
 # Downloaded model checkpoints and Hugging Face caches
-pretrained_downloads_28fa52bdd1fe/
+/pretrained_downloads_28fa52bdd1fe/*
+!/pretrained_downloads_28fa52bdd1fe/chronos2/
+!/pretrained_downloads_28fa52bdd1fe/timesfm/
+/pretrained_downloads_28fa52bdd1fe/*/*
+!/pretrained_downloads_28fa52bdd1fe/*/README.md
+!/pretrained_downloads_28fa52bdd1fe/*/config.json
 **/.cache/
 
 # Python generated files

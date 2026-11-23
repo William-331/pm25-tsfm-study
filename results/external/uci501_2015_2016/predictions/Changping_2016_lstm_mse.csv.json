@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Changping",
+  "year": 2016,
+  "requests": 20617,
+  "scored_rows": 20377,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8670,
+  "sha256": "413ffdd8f33c9ac4617e11b467f3c481cd3d5c15aea40671f812c2e607a18565",
+  "seconds": 0.65
+}

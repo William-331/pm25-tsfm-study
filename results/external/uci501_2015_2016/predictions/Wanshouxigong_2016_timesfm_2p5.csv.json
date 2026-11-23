@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Wanshouxigong",
+  "year": 2016,
+  "requests": 23457,
+  "scored_rows": 23162,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8588,
+  "sha256": "694c32db57cf67f6f4e9a3e655a37c9173385e81249c9c16106d453e053f9160",
+  "seconds": 13.4
+}

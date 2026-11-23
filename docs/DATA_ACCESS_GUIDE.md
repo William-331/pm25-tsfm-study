@@ -1,15 +1,17 @@
 # Data access policy
 
+For the complete raw-data reconstruction, sample eligibility, per-model transforms, sample counts and code map, see [数据预处理与模型输入流程](PREPROCESSING_RECONSTRUCTION.md).
+
 ## Data layout
 
 | Location | Contents | Who may read it |
 |---|---|---|
-| `data/raw/` | Original CSV files, never modified | Only `src/data/split_data.py` (and the one-off audit `compare_raw_csv.py`) |
+| `data/raw/` | Original CSV files, never modified | Formal input: `src/data/split_data.py`; audit-only exceptions: `compare_raw_csv.py` and `scripts/reconstruct_preprocessing.py` |
 | `data/splits/train.csv` | 2010–2012, with `pm2.5` | Development code, through the access layer |
 | `data/splits/validation.csv` | 2013, with `pm2.5` | Development code, through the access layer |
 | `data/splits/test_inputs.csv` | 2014, **without** `pm2.5` | Development code, through the access layer |
 | `data/splits/split_manifest.json` | Row counts and SHA-256 of every split file | Access layer |
-| `data/sealed/test_labels.csv` | 2014 timestamps and `pm2.5` only | Final evaluation only |
+| `data/sealed/test_labels.csv` | 2014 timestamps and `pm2.5` only | Final evaluation; the documented post-hoc audit may compare stored rows without model fitting |
 
 The split files are created once from the canonical CSV:
 
@@ -17,7 +19,9 @@ The split files are created once from the canonical CSV:
 python src/data/split_data.py
 ```
 
-The script verifies the canonical SHA-256 (`4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c`), prints row counts only, and refuses to overwrite an existing split file with different content. Concatenating the split files and the sealed labels reproduces the canonical CSV exactly.
+The script verifies the canonical SHA-256 (`4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c`), prints row counts only, and refuses to overwrite an existing split file with different content. Rejoining the Test labels and concatenating the partitions preserves the canonical rows, original field values and missing positions; it is not a byte-for-byte CSV reproduction because timestamps and serialization differ.
+
+The user-requested post-hoc preprocessing audit reads the original data, existing feature table and stored split files solely to verify equivalence. It does not train models or run final evaluation. Its code lives outside the frozen experiment sources, under `scripts/`; it is not a development-data access route.
 
 ## Development access
 
@@ -48,7 +52,7 @@ Test labels are read only by `load_test_targets_for_final_evaluation(approval=..
 1. `experiments/experiment_config.json` has `"status": "frozen_for_final_evaluation"`; and
 2. the supplied approval token equals `final_evaluation_approval` in that file.
 
-The current status is `development_protocol_not_final_test`, so final access is denied. Code that calls this function must live in `experiments/final_evaluation/`, and no other code may import that folder.
+The current configuration is frozen and the completed evaluation is `results/final/20261110T155715Z`. Code that calls this function must live in `experiments/final_evaluation/`, and no other code may import that folder. The runner also enforces the freeze record and prevents repeating a completed evaluation.
 
 ## Freeze and one-time final evaluation
 
@@ -63,7 +67,7 @@ python experiments/final_evaluation/run_final_evaluation.py
 
 `run_final_evaluation.py` refuses to start if any of those hashes differ or if a model artifact is missing/unsupported. It gives every selected model the identical request set, writes the attempt into the freeze record before opening the Test labels, then saves the complete prediction table before calculating metrics. A completed evaluation cannot be repeated. A failed attempt can be retried only with `--rerun-reason "..."`, which is kept in the record.
 
-Joblib checkpoints are loaded only when their hash matches the recorded value; TSFM local weights/config are likewise hash-checked. The existing TSFM runner's metadata does not yet include the local artifact directory/class fields required by this gate, so those runs remain a blocker until a new development manifest records them. Do not manually retrofit a manifest or claim TSFM final readiness.
+Joblib checkpoints are loaded only when their hash matches the recorded value; TSFM local weights/config are likewise hash-checked. The selected TSFM development run (`20261110T112553Z_09d6633c`) contains the required local artifact metadata and completed reload verification; its two models are included in the completed six-model final evaluation.
 
 ## Automatic enforcement
 

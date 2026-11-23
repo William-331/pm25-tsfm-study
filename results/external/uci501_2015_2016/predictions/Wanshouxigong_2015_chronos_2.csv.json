@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Wanshouxigong",
+  "year": 2015,
+  "requests": 20332,
+  "scored_rows": 19991,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8538,
+  "sha256": "cb80efdc6a777078f3961a98471123a24d036438190d0db22462c796c5f41a1a",
+  "seconds": 4.398
+}

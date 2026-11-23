@@ -1,0 +1,20 @@
+\begin{table}[!t]
+\centering
+\caption{Q90 advance warnings aggregated across all horizons.}
+\label{tab:lead}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Model & All (h) & Isolated (h) & Isolated $>0$ (\%) \\
+\midrule
+Persistence & 6.92 & 0.03 & 2.6 \\
+Seasonal naive & 6.01 & 0.16 & 5.3 \\
+HistGB & 2.92 & 0.61 & 21.1 \\
+LSTM & 2.03 & 0.18 & 15.8 \\
+TimesFM 2.5 & 4.49 & 0.84 & 10.5 \\
+Chronos-2 & 6.18 & 0.89 & 34.2 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{\columnwidth}\footnotesize Means include zero when no advance warning exists. The full set has 78 episodes; 38 meet the isolated-episode rule.\end{minipage}
+\end{table}

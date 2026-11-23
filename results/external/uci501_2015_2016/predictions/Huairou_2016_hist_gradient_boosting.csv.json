@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Huairou",
+  "year": 2016,
+  "requests": 21069,
+  "scored_rows": 20888,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8628,
+  "sha256": "cc37464122d8464b0f70f2837f17f89db6288efd84e33330c04dcbab03708595",
+  "seconds": 0.645
+}

@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Aotizhongxin",
+  "year": 2015,
+  "requests": 19990,
+  "scored_rows": 19651,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8544,
+  "sha256": "92c34a350e437167cc69827dca06f43cbf2f592ecb805a2802a01761713586e6",
+  "seconds": 7.949
+}

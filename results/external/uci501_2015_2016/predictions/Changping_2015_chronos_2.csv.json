@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Changping",
+  "year": 2015,
+  "requests": 20972,
+  "scored_rows": 20610,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8428,
+  "sha256": "ec6168407062d67c6f39e3b2a92910fb66ce3b8e0e53e75a577af0e2b05c3278",
+  "seconds": 4.673
+}

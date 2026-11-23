@@ -1,0 +1,11 @@
+{
+  "model": "persistence",
+  "station": "Wanliu",
+  "year": 2015,
+  "requests": 22808,
+  "scored_rows": 22521,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8613,
+  "sha256": "63e04c6a2c542e2d1932cd4bbd706b6bbc9bcd1fc4dc02eef58165702c0b134a",
+  "seconds": 0.554
+}

@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Gucheng",
+  "year": 2015,
+  "requests": 21867,
+  "scored_rows": 21650,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8594,
+  "sha256": "5f147841e70bfc0f0c246e51a3a07aa630a8f004f0d6301ef523d218b2901c14",
+  "seconds": 12.974
+}

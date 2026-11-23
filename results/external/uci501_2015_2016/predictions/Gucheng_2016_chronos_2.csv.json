@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Gucheng",
+  "year": 2016,
+  "requests": 21460,
+  "scored_rows": 21261,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8640,
+  "sha256": "e406c7b95a202e74d8e920f4352eb96148469f84bf2c5609d5533f0328853b50",
+  "seconds": 5.164
+}

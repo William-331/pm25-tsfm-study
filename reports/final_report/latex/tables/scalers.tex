@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\caption{Saved LSTM training-context scaling parameters.}
+\label{tab:scalers}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Horizon & Mean $\mu_h$ & Scale $\sigma_h$ \\
+\midrule
+1 h & 99.20597 & 91.38651 \\
+6 h & 99.33701 & 91.49957 \\
+12 h & 99.51532 & 91.63491 \\
+24 h & 99.80864 & 91.79319 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{\columnwidth}\footnotesize Values are rounded here; full-precision values reside in the saved checkpoints. Both input and target use the same scaler.\end{minipage}
+\end{table}

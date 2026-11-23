@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Aotizhongxin",
+  "year": 2015,
+  "requests": 19990,
+  "scored_rows": 19651,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8544,
+  "sha256": "d3e9755e6590a6b20934dd2c7cc08981f649925cc73702642b6ec655779049a7",
+  "seconds": 0.527
+}

@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\centering
+\caption{Validation MAE for all locally fitted candidates (\unit).}
+\label{tab:candidates}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Candidate & 1 h & 6 h & 12 h & 24 h \\
+\midrule
+HistGB, 15 leaves & 12.614 & 42.092 & 55.392 & 66.443 \\
+HistGB, 31 leaves & 12.684 & 42.208 & 55.670 & 66.974 \\
+LSTM, 32 units & 12.312 & 40.387 & 55.503 & 65.577 \\
+LSTM, 64 units & 12.322 & 41.766 & 57.447 & 66.867 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Nongzhanguan",
+  "year": 2015,
+  "requests": 21149,
+  "scored_rows": 20850,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8506,
+  "sha256": "76395c43a0e791fff03b958b5018a0f58171065438a702aa70d6578843ee95d5",
+  "seconds": 12.164
+}

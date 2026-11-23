@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Aotizhongxin",
+  "year": 2015,
+  "requests": 19990,
+  "scored_rows": 19651,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8544,
+  "sha256": "b7698214ddb724d05c4775c1de87872a110489fba74874b823ddccaa5f974825",
+  "seconds": 0.755
+}

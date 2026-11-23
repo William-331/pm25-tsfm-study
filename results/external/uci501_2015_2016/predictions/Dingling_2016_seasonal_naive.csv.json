@@ -1,0 +1,11 @@
+{
+  "model": "seasonal_naive",
+  "station": "Dingling",
+  "year": 2016,
+  "requests": 18637,
+  "scored_rows": 18311,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8478,
+  "sha256": "50739d135a55f896f8c5bdf20fc93224136e56e0156fdcaca0b77c026890d9f4",
+  "seconds": 0.573
+}

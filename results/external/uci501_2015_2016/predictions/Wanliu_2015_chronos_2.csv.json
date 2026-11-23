@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Wanliu",
+  "year": 2015,
+  "requests": 22808,
+  "scored_rows": 22521,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8613,
+  "sha256": "107c51bc3d57c402e67504b58d2509e98e3b2a5fde34fd97fac2b74f4dd0552b",
+  "seconds": 5.498
+}

@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Tiantan",
+  "year": 2016,
+  "requests": 23873,
+  "scored_rows": 23625,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8658,
+  "sha256": "8dbc1a99a2e336b15b5e1bcc7c93be1deb25df5fc3859adbafcbf0e8045e2d90",
+  "seconds": 5.753
+}

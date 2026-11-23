@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Shunyi",
+  "year": 2016,
+  "requests": 16669,
+  "scored_rows": 16382,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8463,
+  "sha256": "5a349389a67dd98e59fda111a2ea2280ba66c3b3881abf1566017494db86e3c5",
+  "seconds": 9.913
+}

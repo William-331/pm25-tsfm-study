@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Wanliu",
+  "year": 2015,
+  "requests": 22808,
+  "scored_rows": 22521,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8613,
+  "sha256": "20a96bdf5353f3332abf38f6ad03f9a0e4410178e967059faec81c7bd9d47f3b",
+  "seconds": 0.718
+}

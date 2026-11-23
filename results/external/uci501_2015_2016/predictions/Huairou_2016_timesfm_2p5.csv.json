@@ -1,0 +1,11 @@
+{
+  "model": "timesfm_2p5",
+  "station": "Huairou",
+  "year": 2016,
+  "requests": 21069,
+  "scored_rows": 20888,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8628,
+  "sha256": "200f3f8674d6e438856847f81d77f864e49bf992379730b3a2710cfa806222ca",
+  "seconds": 12.247
+}

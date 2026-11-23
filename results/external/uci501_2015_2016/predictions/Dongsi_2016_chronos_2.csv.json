@@ -1,0 +1,11 @@
+{
+  "model": "chronos_2",
+  "station": "Dongsi",
+  "year": 2016,
+  "requests": 20120,
+  "scored_rows": 19700,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8431,
+  "sha256": "706db4620d0af628a45a2798bea9307ba0fd872ffe86a5415313ada3b00bdc0c",
+  "seconds": 4.879
+}

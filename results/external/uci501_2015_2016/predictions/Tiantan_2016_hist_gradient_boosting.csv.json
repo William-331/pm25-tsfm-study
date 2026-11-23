@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Tiantan",
+  "year": 2016,
+  "requests": 23873,
+  "scored_rows": 23625,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8658,
+  "sha256": "94b6809c965a5553577a3b07dc15a19fa10b13cb0e57597fd20aac218b8504e0",
+  "seconds": 0.683
+}

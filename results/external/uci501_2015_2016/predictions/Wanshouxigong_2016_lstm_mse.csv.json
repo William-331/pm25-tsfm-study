@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Wanshouxigong",
+  "year": 2016,
+  "requests": 23457,
+  "scored_rows": 23162,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8588,
+  "sha256": "a1ac8c59c08688179c546bd2a48e3aaea9cefd988934fceb74bfebae398eacb5",
+  "seconds": 0.673
+}

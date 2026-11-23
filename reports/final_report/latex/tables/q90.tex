@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\centering
+\caption{Test MAE conditional on observed PM2.5 $>218$ \unit.}
+\label{tab:q90}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Model & 1 h & 6 h & 12 h & 24 h \\
+\midrule
+Persistence & 25.00 & 80.13 & 112.07 & \textbf{128.01} \\
+Seasonal naive & 129.40 & 129.65 & 130.79 & \textbf{128.01} \\
+HistGB & 28.63 & 106.92 & 150.03 & 170.24 \\
+LSTM & \textbf{24.06} & 104.55 & 150.58 & 172.80 \\
+TimesFM 2.5 & 25.62 & 86.64 & 126.40 & 155.77 \\
+Chronos-2 & 24.64 & \textbf{78.41} & \textbf{111.65} & 142.17 \\
+\bottomrule
+\end{tabular}
+\end{table}

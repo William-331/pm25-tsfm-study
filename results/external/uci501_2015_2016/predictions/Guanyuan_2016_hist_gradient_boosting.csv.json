@@ -1,0 +1,11 @@
+{
+  "model": "hist_gradient_boosting",
+  "station": "Guanyuan",
+  "year": 2016,
+  "requests": 23876,
+  "scored_rows": 23599,
+  "raw_hours": 8784,
+  "finite_raw_targets": 8644,
+  "sha256": "d21717ecf6209fed18a0eb89b14e9a9beb0afeb97aae77a46d1f553e30f8f756",
+  "seconds": 0.833
+}

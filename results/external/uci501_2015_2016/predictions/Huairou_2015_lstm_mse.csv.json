@@ -1,0 +1,11 @@
+{
+  "model": "lstm_mse",
+  "station": "Huairou",
+  "year": 2015,
+  "requests": 20358,
+  "scored_rows": 20058,
+  "raw_hours": 8760,
+  "finite_raw_targets": 8601,
+  "sha256": "2e4c29361d4b7e6e18c2d8a72dbd6ff65a05873421aea01122cb5bfa8ac255cd",
+  "seconds": 0.616
+}

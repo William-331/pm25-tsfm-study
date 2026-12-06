@@ -42,3 +42,10 @@ __pycache__/
 /data/raw/beijing_pm25.zip
 /data/external/uci501/uci501.zip
 /alert_rule_check/
+
+# Local classroom materials and authoring drafts
+/demo/
+*.ipynb
+*.pptx
+*Walkthrough.html
+/reports/external_evaluation/generated/

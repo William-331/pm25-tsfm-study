@@ -1,0 +1,282 @@
+{
+  "freeze_sha256": "13c77cb430050102bc31790cc50640a622cc43b7f3ced3795b8d48290b408058",
+  "evaluation_code_sha256": "089da86ebad4cd7ffcbbf351031c6fc44f210b5a548f0044037514ee8d948ca2",
+  "completed_utc": "2026-11-23T03:30:56.246992+00:00",
+  "partitions": [
+    {
+      "dataset": "source",
+      "station": "source",
+      "year": 2014,
+      " pairs": 26851,
+      "max_zero_diff": {
+        "timesfm": 0.0008544921875,
+        "chronos2": 0.00048828125
+      },
+      "sha256": "34f8e514a52c2a147580849b3d6b3a03796d924cb5435727a27d992ed1bb10c9"
+    },
+    {
+      "dataset": "external",
+      "station": "Aotizhongxin",
+      "year": 2015,
+      " pairs": 19651,
+      "max_zero_diff": {
+        "timesfm": 0.00091552734375,
+        "chronos2": 0.0005340576171875
+      },
+      "sha256": "97c6a1e9f56b4a05172188d755b594f6184ddcca88ce15249fbb2f78ed22dea8"
+    },
+    {
+      "dataset": "external",
+      "station": "Aotizhongxin",
+      "year": 2016,
+      " pairs": 21658,
+      "max_zero_diff": {
+        "timesfm": 0.001434326171875,
+        "chronos2": 0.00128173828125
+      },
+      "sha256": "055012fe451942a643cd1fdc6e168afca24c5c14b2f32fdba625f5c7360a04d9"
+    },
+    {
+      "dataset": "external",
+      "station": "Changping",
+      "year": 2015,
+      " pairs": 20610,
+      "max_zero_diff": {
+        "timesfm": 0.001068115234375,
+        "chronos2": 0.000640869140625
+      },
+      "sha256": "dbb7b468b11319e681d4b1a58c8259b3201748e4f86072c0c8daba07eb0a1c11"
+    },
+    {
+      "dataset": "external",
+      "station": "Changping",
+      "year": 2016,
+      " pairs": 20377,
+      "max_zero_diff": {
+        "timesfm": 0.0006866455078125,
+        "chronos2": 0.0003662109375
+      },
+      "sha256": "f65bc59f55836c7f03717a53ee86fb8d000567c30e167820475ce28f4de2ad16"
+    },
+    {
+      "dataset": "external",
+      "station": "Dingling",
+      "year": 2015,
+      " pairs": 26791,
+      "max_zero_diff": {
+        "timesfm": 0.001190185546875,
+        "chronos2": 0.0008544921875
+      },
+      "sha256": "aab488e144b47f975fc19443a5ff52161125952fec83b1041f793e5bcbe6a3a9"
+    },
+    {
+      "dataset": "external",
+      "station": "Dingling",
+      "year": 2016,
+      " pairs": 18311,
+      "max_zero_diff": {
+        "timesfm": 0.000946044921875,
+        "chronos2": 0.0004730224609375
+      },
+      "sha256": "633510fa0dd01bb0ac06d698b2b0d9d95085ad21093c3d19d0238adc105cd450"
+    },
+    {
+      "dataset": "external",
+      "station": "Dongsi",
+      "year": 2015,
+      " pairs": 22645,
+      "max_zero_diff": {
+        "timesfm": 0.001129150390625,
+        "chronos2": 0.0003662109375
+      },
+      "sha256": "e21a290750975f4f40c9a20fccdc09447757c16f339e09ef3cdb72d0d854e623"
+    },
+    {
+      "dataset": "external",
+      "station": "Dongsi",
+      "year": 2016,
+      " pairs": 19700,
+      "max_zero_diff": {
+        "timesfm": 0.000885009765625,
+        "chronos2": 0.0005340576171875
+      },
+      "sha256": "001bac8d5f4c39fe3e1b1f5bf33daada3b37e727302d5c2cc6a440df8c0f1a90"
+    },
+    {
+      "dataset": "external",
+      "station": "Guanyuan",
+      "year": 2015,
+      " pairs": 22552,
+      "max_zero_diff": {
+        "timesfm": 0.00128173828125,
+        "chronos2": 0.000732421875
+      },
+      "sha256": "44546a5c4b91b5213cec27cb33c82d952adf0751ed191bd26120b4cfa0c879a7"
+    },
+    {
+      "dataset": "external",
+      "station": "Guanyuan",
+      "year": 2016,
+      " pairs": 23599,
+      "max_zero_diff": {
+        "timesfm": 0.00079345703125,
+        "chronos2": 0.00079345703125
+      },
+      "sha256": "0e3a8234fbbcdf8d7afe3e15cbf0829d33eec63d94a2f35188d08083a0ff1538"
+    },
+    {
+      "dataset": "external",
+      "station": "Gucheng",
+      "year": 2015,
+      " pairs": 21650,
+      "max_zero_diff": {
+        "timesfm": 0.00103759765625,
+        "chronos2": 0.00048828125
+      },
+      "sha256": "7574e99a0ba336c80b24f149702d36783c56e925c2f3b4dc747a967a235a3136"
+    },
+    {
+      "dataset": "external",
+      "station": "Gucheng",
+      "year": 2016,
+      " pairs": 21261,
+      "max_zero_diff": {
+        "timesfm": 0.000885009765625,
+        "chronos2": 0.00030517578125
+      },
+      "sha256": "34608e182c02d95e23752197aea4552284d9bcfe7449a785abf5e4478f17d867"
+    },
+    {
+      "dataset": "external",
+      "station": "Huairou",
+      "year": 2015,
+      " pairs": 20058,
+      "max_zero_diff": {
+        "timesfm": 0.00079345703125,
+        "chronos2": 0.00054931640625
+      },
+      "sha256": "67894d16251c0f7dfa2047a8f828357c6d1c255e246ae882feae647c3e95eb43"
+    },
+    {
+      "dataset": "external",
+      "station": "Huairou",
+      "year": 2016,
+      " pairs": 20888,
+      "max_zero_diff": {
+        "timesfm": 0.00152587890625,
+        "chronos2": 0.000396728515625
+      },
+      "sha256": "a2d434f51a198bb911f82916d929e6063491d8d6d5a93c9a3738d0ac649da875"
+    },
+    {
+      "dataset": "external",
+      "station": "Nongzhanguan",
+      "year": 2015,
+      " pairs": 20850,
+      "max_zero_diff": {
+        "timesfm": 0.001708984375,
+        "chronos2": 0.00054931640625
+      },
+      "sha256": "ed0a12c6b77e88baf03f2138e398b70b1f76d4182bea0b91d5fed959a9ed5952"
+    },
+    {
+      "dataset": "external",
+      "station": "Nongzhanguan",
+      "year": 2016,
+      " pairs": 24165,
+      "max_zero_diff": {
+        "timesfm": 0.000885009765625,
+        "chronos2": 0.0009765625
+      },
+      "sha256": "951071b0f9694c29764d890912bce1096f4e15fd03ebbd7c1af757a592700b48"
+    },
+    {
+      "dataset": "external",
+      "station": "Shunyi",
+      "year": 2015,
+      " pairs": 19012,
+      "max_zero_diff": {
+        "timesfm": 0.0009002685546875,
+        "chronos2": 0.0005035400390625
+      },
+      "sha256": "4b684aa63b81cdfaf972f66f577fadc095756775813c15d726888629a5a88111"
+    },
+    {
+      "dataset": "external",
+      "station": "Shunyi",
+      "year": 2016,
+      " pairs": 16382,
+      "max_zero_diff": {
+        "timesfm": 0.00213623046875,
+        "chronos2": 0.000457763671875
+      },
+      "sha256": "8db6b44e34962b5f8d73dcf93ef0a3e64fd1d9528df8fa082ca828f4042d54ce"
+    },
+    {
+      "dataset": "external",
+      "station": "Tiantan",
+      "year": 2015,
+      " pairs": 20535,
+      "max_zero_diff": {
+        "timesfm": 0.000885009765625,
+        "chronos2": 0.0005645751953125
+      },
+      "sha256": "d4e089aecf84d8273117db6a948c4e8330dd93f0b45842d1a9b50f05712e76f0"
+    },
+    {
+      "dataset": "external",
+      "station": "Tiantan",
+      "year": 2016,
+      " pairs": 23625,
+      "max_zero_diff": {
+        "timesfm": 0.0009918212890625,
+        "chronos2": 0.001953125
+      },
+      "sha256": "a7e22c960f67ed19704b1aa7c524b67d6909a845d67987bf379dd748368e9e2e"
+    },
+    {
+      "dataset": "external",
+      "station": "Wanliu",
+      "year": 2015,
+      " pairs": 22521,
+      "max_zero_diff": {
+        "timesfm": 0.00067138671875,
+        "chronos2": 0.00048828125
+      },
+      "sha256": "265d4bd6145080cec58b3eac8f7a7ec7e2f4f724d0cbec184deea014989caf2f"
+    },
+    {
+      "dataset": "external",
+      "station": "Wanliu",
+      "year": 2016,
+      " pairs": 24495,
+      "max_zero_diff": {
+        "timesfm": 0.0010528564453125,
+        "chronos2": 0.000335693359375
+      },
+      "sha256": "d3cd727ed46df20e15907badf52f4740f2e1030a6b76e40a23776b253870151c"
+    },
+    {
+      "dataset": "external",
+      "station": "Wanshouxigong",
+      "year": 2015,
+      " pairs": 19991,
+      "max_zero_diff": {
+        "timesfm": 0.0010986328125,
+        "chronos2": 0.0003662109375
+      },
+      "sha256": "8af4ea05d18369867329df01810d4f702b9b6527ce4d61dcac2bd0813353c012"
+    },
+    {
+      "dataset": "external",
+      "station": "Wanshouxigong",
+      "year": 2016,
+      " pairs": 23162,
+      "max_zero_diff": {
+        "timesfm": 0.001617431640625,
+        "chronos2": 0.00079345703125
+      },
+      "sha256": "09ecd3a1e41bd260bb31e06fc827757631d9f1230744901e193bbee410692344"
+    }
+  ]
+}

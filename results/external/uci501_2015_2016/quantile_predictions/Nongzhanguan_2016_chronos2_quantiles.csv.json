@@ -1,0 +1,15 @@
+{
+  "station": "Nongzhanguan",
+  "year": 2016,
+  "requests": 24364,
+  "unique_contexts": 6091,
+  "scored_rows": 24165,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "28895d75e2765c3315ae3e3e89f56cbce766ba9841df1925ae785bf3d4375b6e",
+  "seconds": 5.397
+}

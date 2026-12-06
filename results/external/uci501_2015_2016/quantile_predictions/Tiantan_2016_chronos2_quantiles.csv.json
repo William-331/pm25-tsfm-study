@@ -1,0 +1,15 @@
+{
+  "station": "Tiantan",
+  "year": 2016,
+  "requests": 23873,
+  "unique_contexts": 5973,
+  "scored_rows": 23625,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "09dde8ab1f544d8c8ae8d6b1a234acc2ea952686b296df74ebf126736b67c928",
+  "seconds": 5.482
+}

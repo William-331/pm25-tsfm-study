@@ -1,0 +1,15 @@
+{
+  "station": "Shunyi",
+  "year": 2016,
+  "requests": 16669,
+  "unique_contexts": 4177,
+  "scored_rows": 16382,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "ed09b559c7650e1e2976f918886becac7b3b77da120dcdf9d93983b0d9f61f54",
+  "seconds": 3.84
+}

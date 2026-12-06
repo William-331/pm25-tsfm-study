@@ -36,3 +36,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Recreated local data archives, audit logs and comparison output
+/results/data_audit/access_log.jsonl
+/data/raw/beijing_pm25.zip
+/data/external/uci501/uci501.zip
+/alert_rule_check/

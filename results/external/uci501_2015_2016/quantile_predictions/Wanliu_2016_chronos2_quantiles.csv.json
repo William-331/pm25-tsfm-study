@@ -1,0 +1,15 @@
+{
+  "station": "Wanliu",
+  "year": 2016,
+  "requests": 24684,
+  "unique_contexts": 6171,
+  "scored_rows": 24495,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "8799bdfcb6b08d71a3d916cbe71cdf8a92aa723d37709520373e4ce1da3327e2",
+  "seconds": 5.624
+}

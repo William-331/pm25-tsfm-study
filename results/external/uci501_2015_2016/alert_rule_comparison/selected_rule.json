@@ -1,0 +1,31 @@
+{
+  "observed_high_pollution_threshold": 218,
+  "selected_forecast_cutoff": 182,
+  "horizon": 24,
+  "validation_year": 2013,
+  "validation_file": "results/development/20261110T112553Z_09d6633c/validation_predictions.csv",
+  "validation_snapshot": "results/external/uci501_2015_2016/alert_rule_comparison/validation_chronos2_24h.csv.gz",
+  "validation_false_alarm_limit": 0.1,
+  "validation_score": {
+    "cutoff": 182,
+    "recall": 0.36786786786786785,
+    "false_alarm_rate": 0.09939045038943448,
+    "precision": 0.29447115384615385,
+    "csi": 0.19553072625698323,
+    "tp": 245,
+    "fp": 587,
+    "fn": 421,
+    "tn": 5319,
+    "n": 6572
+  },
+  "cutoff_search": {
+    "minimum": 0,
+    "maximum": 500,
+    "step": 1
+  },
+  "selection_order": [
+    "highest recall",
+    "lowest false-alarm rate",
+    "highest cutoff"
+  ]
+}

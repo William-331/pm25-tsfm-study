@@ -1,0 +1,15 @@
+{
+  "station": "Wanshouxigong",
+  "year": 2015,
+  "requests": 20332,
+  "unique_contexts": 5088,
+  "scored_rows": 19991,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "85d02d7e3b456b248fb5e60668c21443a3662655687b807534dd5f6bc73deb93",
+  "seconds": 4.589
+}

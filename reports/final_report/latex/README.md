@@ -1,1 +1,0 @@
-Compile main.tex with XeLaTeX, BibTeX and two more XeLaTeX passes, or Tectonic. Data and code paths refer to 03_Code/. Recompile and check pagination after changing the author table or the implementation URL.

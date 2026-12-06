@@ -1,0 +1,15 @@
+{
+  "station": "Gucheng",
+  "year": 2016,
+  "requests": 21460,
+  "unique_contexts": 5365,
+  "scored_rows": 21261,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "e3b699957b1c80ada4706aece12e4f0930edc24c5592ea19602e26f31a69120d",
+  "seconds": 4.826
+}

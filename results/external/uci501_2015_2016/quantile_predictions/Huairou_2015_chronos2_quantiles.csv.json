@@ -1,0 +1,15 @@
+{
+  "station": "Huairou",
+  "year": 2015,
+  "requests": 20358,
+  "unique_contexts": 5093,
+  "scored_rows": 20058,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "879a11d1c7eb6a053d8bb88a581eeabbe5d0ead254b2b661aa1b0d512609581f",
+  "seconds": 4.603
+}

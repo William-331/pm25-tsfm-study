@@ -1,0 +1,15 @@
+{
+  "station": "Dingling",
+  "year": 2016,
+  "requests": 18637,
+  "unique_contexts": 4669,
+  "scored_rows": 18311,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "02d58cf66c8cfab3b679da365d1ad939f61ddf2fb7593fd38ea0f4e2c007d0c5",
+  "seconds": 4.315
+}

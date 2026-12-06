@@ -4,7 +4,7 @@ The completed study evaluates all six frozen models on all 12 Beijing stations i
 
 ## Results
 
-- Report and figures: reports/external_evaluation/.
+- External-result summary and figures: [reports/external_evaluation/](../reports/external_evaluation/).
 - Primary evidence: results/external/uci501_2015_2016/.
 - Source data: data/external/uci501/.
 - Current tools: scripts/external_evaluation/.
@@ -35,10 +35,11 @@ The 59 original checks and three new checks passed. The original source, model w
 The original environment used an RTX 5070 and the recorded core/TSFM packages. Large foundation weights are excluded from delivery; restore their exact revisions with scripts/download_pretrained.py when needed. The complete runtime package versions are recorded in results/external/uci501_2015_2016/Environment.json.
 
     python scripts/download_pretrained.py
+    python scripts/external_evaluation/restore_uci501_archive.py
     python scripts/external_evaluation/run_batched.py
     python scripts/external_evaluation/summarize_external.py
 
-The runner checks the frozen inputs and sources, skips hash-verified completed jobs and writes new jobs atomically. In the delivered completed run, all 144 jobs should be skipped. Do not delete completed predictions to repeat an evaluation silently. A new scientific evaluation requires a separate run directory and protocol.
+The repository includes the 12 extracted station CSVs. The restore command recovers the original archive and verifies its frozen hash for the GPU runner. The runner checks the frozen inputs and sources, skips hash-verified completed jobs and writes new jobs atomically. In the delivered completed run, all 144 jobs should be skipped. Do not delete completed predictions to repeat an evaluation silently. A new scientific evaluation requires a separate run directory and protocol.
 
 TimesFM batching was changed from the library default of 1 to 256 after an original-validation equivalence check. The four horizon calls are retained. Maximum absolute difference across 256 original-validation predictions was 0.00042725 ug/m3; both threshold flags matched. The exact amendment and probe predictions are included. Chronos-2 uses the original adapter unchanged.
 
@@ -50,4 +51,4 @@ Source: https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+d
 
 The official outer archive contains additional files. Only the 12 original PRSA_Data_*_20130301-20170228.csv station files in the nested PRSA2017 archive are used. The downloaded archive and each selected station file are hashed in freeze.json. The original UCI 381 data and checkpoints are retained in the reproduction package because frozen model provenance and original regression checks depend on them.
 
-The integrated course report presents this experiment in section IV-I and Table XII; slide 16 summarizes the transfer results. See [the paper](../reports/final_report/Final_Report.pdf) and [the presentation](../reports/presentation/Sky_Clouds/PM25_Sky_Clouds.pptx).
+For the final 24-hour Chronos-2 alert comparison, run `python scripts/external_evaluation/compare_chronos2_alert_rules.py --output-dir alert_rule_check`. This CPU check uses saved forecasts and keeps the formal output files unchanged. See the [project overview](../README.md) for the full experiment sequence.

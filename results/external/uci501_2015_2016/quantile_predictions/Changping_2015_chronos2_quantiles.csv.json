@@ -1,0 +1,15 @@
+{
+  "station": "Changping",
+  "year": 2015,
+  "requests": 20972,
+  "unique_contexts": 5243,
+  "scored_rows": 20610,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "ffd0dbbe07470c021028ad55f2e65adb780ea4725e17eb4839b0d1a05fcb238f",
+  "seconds": 4.799
+}

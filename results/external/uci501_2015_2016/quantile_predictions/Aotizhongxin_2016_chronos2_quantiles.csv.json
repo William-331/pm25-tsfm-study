@@ -1,0 +1,15 @@
+{
+  "station": "Aotizhongxin",
+  "year": 2016,
+  "requests": 21877,
+  "unique_contexts": 5479,
+  "scored_rows": 21658,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "a0b5370cf09395328eb29da99dc378b0fb4c708f4d859b3da83be29e990afdcb",
+  "seconds": 5.294
+}

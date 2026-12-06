@@ -1,0 +1,15 @@
+{
+  "station": "Guanyuan",
+  "year": 2016,
+  "requests": 23876,
+  "unique_contexts": 5969,
+  "scored_rows": 23599,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "2edc455194138b01763a6041c48650900b30cdd5c911f9a7889626360256fcd0",
+  "seconds": 5.446
+}

@@ -1,0 +1,15 @@
+{
+  "station": "Dongsi",
+  "year": 2015,
+  "requests": 22865,
+  "unique_contexts": 5726,
+  "scored_rows": 22645,
+  "quantiles": [
+    0.5,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "sha256": "59709c1e45712eb95463e3aebb147df68bef417d505ec1a4de9e11dd7a413ede",
+  "seconds": 5.143
+}

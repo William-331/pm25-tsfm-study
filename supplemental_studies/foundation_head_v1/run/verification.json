@@ -1,0 +1,10 @@
+{
+  "partitions": 25,
+  "pair_counts": {
+    "external": 514489,
+    "source": 26851
+  },
+  "checks_against_archived_maes": 72,
+  "max_abs_archived_mae_diff": 3.6123566360402037e-09,
+  "status": "passed"
+}

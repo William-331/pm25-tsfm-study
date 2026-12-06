@@ -1,0 +1,34 @@
+{
+  "utc": "2026-11-23T03:26:30.676002+00:00",
+  "protocol_sha256": "4140fedc661b2bebca5d7e7750c407bf77564a8c519877043c418cc849bd3e78",
+  "code_sha256": {
+    "common.py": "16d19d47951f347596066b79270680ef33bd91c1bb972ba884ede89bad4ae8df",
+    "train.py": "84f47f0de14fb3c6ee4824f030a0b602baf2d9397b0f7c6abaa66dc66a9671b8"
+  },
+  "inputs": {
+    "train.csv": "84c2805f6e650d4d6679f63d56d84a901dd9498dacaff8a985ed88f7a6394e8d",
+    "validation.csv": "4cfe4ae6146aa4e7b48cd0f63f2a0c4028df57f82b07faad3d10e9b88f8b04f6"
+  },
+  "base_sha256": {
+    "timesfm": "2f776efe6245e42b24bc4153ffdf61810140210e4bd3b01fb21f7aa779ab6ce8",
+    "chronos2": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+  },
+  "head_sha256": {
+    "timesfm": "92398be0dad11cdc40af070821ff85a8447252d7d58bd3963e2666803c64025b",
+    "chronos2": "372f0aa055116ecfe102e345a3f2ddf145d2cfb688211dde508f651dbc75efc7"
+  },
+  "selection_sha256": {
+    "timesfm": "efdbb9ee6a7b20adee0d6e03f3d4e7d6f925f5d02e105bfe209b9ffa40784014",
+    "chronos2": "fde95a711450343bba254ddb1f9c6e250578e4aa5ff4ca7147e89773300b4b05"
+  },
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "python": "3.14.5",
+  "packages": {
+    "torch": "2.15.0+cu132",
+    "timesfm": "3.0.2",
+    "chronos-forecasting": "2.3.2",
+    "transformers": "5.22.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  }
+}
